@@ -4,6 +4,7 @@ import { useState, useCallback, useEffect } from "react";
 import { motion } from "framer-motion";
 import { ArrowLeft, BookOpen, Bitcoin, RotateCcw } from "lucide-react";
 import Link from "next/link";
+import { useI18n } from "@/lib/i18n";
 
 import ProgressCheckpoint from "@/components/recap-kit/ProgressCheckpoint";
 import ScrollyTeller from "@/components/recap-kit/ScrollyTeller";
@@ -56,6 +57,7 @@ const BOOKS = [
 ];
 
 export default function WhyBitcoinPage() {
+  const { t } = useI18n();
   const [completed, setCompleted] = useState<string[]>([]);
 
   useEffect(() => {
@@ -107,7 +109,7 @@ export default function WhyBitcoinPage() {
           className="mb-6 inline-flex items-center gap-2 text-xs text-muted-foreground hover:text-foreground transition-colors"
         >
           <ArrowLeft className="h-3 w-3" />
-          Volver al timeline
+          {t("recap.back")}
         </Link>
 
         <motion.div
@@ -139,7 +141,7 @@ export default function WhyBitcoinPage() {
       </div>
 
       {/* Progress */}
-      <ProgressCheckpoint sections={SECTIONS} completedSections={completed} />
+      <ProgressCheckpoint sections={SECTIONS} completedSections={completed} progressLabel={t("progress.label")} />
 
       <Separator className="opacity-50" />
 
@@ -648,7 +650,7 @@ export default function WhyBitcoinPage() {
                 </div>
 
                 <CheckpointNode
-                  label="Recap completado!"
+                  label={t("recap.completed")}
                   completed={completed.includes("resources")}
                   active
                 />
@@ -658,7 +660,7 @@ export default function WhyBitcoinPage() {
                     onClick={handleFinalSection}
                     className="w-full rounded-lg bg-primary py-3 text-xs font-semibold text-primary-foreground transition-all hover:opacity-90"
                   >
-                    Marcar recap como completado
+                    {t("recap.complete")}
                   </button>
                 )}
               </div>
@@ -674,14 +676,14 @@ export default function WhyBitcoinPage() {
           href="/"
           className="text-xs text-muted-foreground hover:text-foreground transition-colors"
         >
-          ← Volver al timeline
+          ← {t("recap.back")}
         </Link>
         <button
           onClick={handleReset}
           className="inline-flex items-center gap-1.5 rounded-lg border border-border/50 bg-secondary/30 px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive hover:border-destructive/30"
         >
           <RotateCcw className="h-3 w-3" />
-          Reiniciar progreso
+          {t("recap.reset")}
         </button>
       </div>
     </div>

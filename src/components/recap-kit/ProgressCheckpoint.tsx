@@ -12,12 +12,14 @@ interface Section {
 interface ProgressCheckpointProps {
   sections: Section[];
   completedSections: string[];
+  progressLabel?: string;
   className?: string;
 }
 
 export default function ProgressCheckpoint({
   sections,
   completedSections,
+  progressLabel = "Progreso",
   className,
 }: ProgressCheckpointProps) {
   const [progress, setProgress] = useState(0);
@@ -33,8 +35,10 @@ export default function ProgressCheckpoint({
       {/* Progress bar */}
       <div className="space-y-2">
         <div className="flex items-center justify-between text-xs text-muted-foreground">
-          <span>Progreso</span>
-          <span>{Math.round(progress)}%</span>
+          <span>{progressLabel}</span>
+          <span>
+            {completedSections.length}/{sections.length} — {Math.round(progress)}%
+          </span>
         </div>
         <div className="h-2 w-full overflow-hidden rounded-full bg-secondary">
           <motion.div
@@ -46,33 +50,38 @@ export default function ProgressCheckpoint({
         </div>
       </div>
 
-      {/* Section checkpoints */}
-      <div className="flex items-center justify-between gap-1">
-        {sections.map((section, i) => {
-          const done = completedSections.includes(section.id);
-          return (
-            <div key={section.id} className="flex flex-col items-center gap-1.5">
-              <motion.div
-                className={cn(
-                  "h-3 w-3 rounded-full border-2 transition-colors",
-                  done
-                    ? "border-primary bg-primary"
-                    : "border-muted-foreground/30 bg-transparent"
-                )}
-                animate={done ? { scale: [1, 1.3, 1] } : {}}
-                transition={{ duration: 0.3 }}
-              />
-              <span
-                className={cn(
-                  "text-[10px] max-w-[60px] text-center leading-tight",
-                  done ? "text-foreground" : "text-muted-foreground/50"
-                )}
+      {/* Section checkpoints — scrollable on mobile */}
+      <div className="overflow-x-auto -mx-1 px-1 pb-1">
+        <div className="flex items-center gap-1 min-w-max">
+          {sections.map((section) => {
+            const done = completedSections.includes(section.id);
+            return (
+              <div
+                key={section.id}
+                className="flex flex-col items-center gap-1.5 w-10 sm:w-auto sm:flex-1"
               >
-                {section.label}
-              </span>
-            </div>
-          );
-        })}
+                <motion.div
+                  className={cn(
+                    "h-3 w-3 shrink-0 rounded-full border-2 transition-colors",
+                    done
+                      ? "border-primary bg-primary"
+                      : "border-muted-foreground/30 bg-transparent"
+                  )}
+                  animate={done ? { scale: [1, 1.3, 1] } : {}}
+                  transition={{ duration: 0.3 }}
+                />
+                <span
+                  className={cn(
+                    "text-[9px] sm:text-[10px] text-center leading-tight whitespace-nowrap",
+                    done ? "text-foreground" : "text-muted-foreground/50"
+                  )}
+                >
+                  {section.label}
+                </span>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </div>
   );

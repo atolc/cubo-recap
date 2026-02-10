@@ -10,7 +10,8 @@ import {
   Calendar,
   ArrowRight,
 } from "lucide-react";
-import { isRecapCompleted } from "@/lib/gamification";
+import { isRecapCompleted, getRecapProgress } from "@/lib/gamification";
+import { useI18n } from "@/lib/i18n";
 
 export interface MasterclassEntry {
   slug: string;
@@ -25,24 +26,31 @@ interface TimelineProps {
 }
 
 export default function Timeline({ entries }: TimelineProps) {
-  const [completedMap, setCompletedMap] = useState<Record<string, boolean>>({});
+  const { t } = useI18n();
+  const [statusMap, setStatusMap] = useState<Record<string, "completed" | "in_progress" | "not_started">>({});
 
   useEffect(() => {
-    const map: Record<string, boolean> = {};
+    const map: Record<string, "completed" | "in_progress" | "not_started"> = {};
     entries.forEach((e) => {
-      map[e.slug] = isRecapCompleted(e.slug);
+      if (isRecapCompleted(e.slug)) {
+        map[e.slug] = "completed";
+      } else {
+        const progress = getRecapProgress(e.slug);
+        map[e.slug] = progress && progress.completedSections.length > 0 ? "in_progress" : "not_started";
+      }
     });
-    setCompletedMap(map);
+    setStatusMap(map);
   }, [entries]);
 
   return (
-    <div className="relative mx-auto max-w-2xl">
+    <div className="relative mx-auto max-w-3xl">
       {/* Vertical line */}
       <div className="absolute left-[19px] top-0 bottom-0 w-px bg-border" />
 
       <div className="space-y-0">
         {entries.map((entry, index) => {
-          const completed = completedMap[entry.slug] ?? false;
+          const status = statusMap[entry.slug] ?? "not_started";
+          const completed = status === "completed";
 
           return (
             <motion.div
@@ -71,20 +79,28 @@ export default function Timeline({ entries }: TimelineProps) {
                   <div className="mb-2 flex items-center gap-2 text-xs text-muted-foreground">
                     <Calendar className="h-3 w-3" />
                     <span>{entry.date}</span>
-                    {completed && (
+                    {status === "completed" && (
                       <Badge
                         variant="secondary"
                         className="ml-auto bg-success/10 text-success text-[10px] px-2 py-0"
                       >
-                        Completado
+                        {t("timeline.completed")}
                       </Badge>
                     )}
-                    {!completed && (
+                    {status === "in_progress" && (
+                      <Badge
+                        variant="secondary"
+                        className="ml-auto bg-primary/10 text-primary text-[10px] px-2 py-0"
+                      >
+                        {t("timeline.in_progress")}
+                      </Badge>
+                    )}
+                    {status === "not_started" && (
                       <Badge
                         variant="secondary"
                         className="ml-auto text-[10px] px-2 py-0"
                       >
-                        No iniciado
+                        {t("timeline.not_started")}
                       </Badge>
                     )}
                   </div>
