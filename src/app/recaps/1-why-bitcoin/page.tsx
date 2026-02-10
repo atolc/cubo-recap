@@ -120,7 +120,7 @@ export default function WhyBitcoinPage() {
           <div className="flex items-center gap-2 mb-3">
             <BookOpen className="h-4 w-4 text-primary" />
             <span className="text-xs font-medium text-muted-foreground">
-              05 Febrero 2025 · Plan B Program — Lecture 1
+              {t("mc1.date")} · {t("mc1.lecture")}
             </span>
           </div>
           <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
@@ -128,8 +128,7 @@ export default function WhyBitcoinPage() {
             <span className="text-amber-500">Why Bitcoin?</span>
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            De las conchas al codigo soberano. Un viaje por la evolucion (y devolucion) del dinero,
-            basado en el curriculum del Plan B Network.
+            {t("mc1.subtitle")}
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             <Badge variant="outline" className="text-xs">Bitcoin</Badge>
@@ -155,12 +154,10 @@ export default function WhyBitcoinPage() {
             content: (
               <div className="space-y-6">
                 <h2 className="text-xl font-semibold tracking-tight">
-                  Las Cuatro Funciones del Dinero
+                  {t("mc1.intro.title")}
                 </h2>
                 <p className="text-sm leading-relaxed text-muted-foreground">
-                  Desde Aristoteles, la tradicion define tres funciones principales del dinero.
-                  Andreas Antonopoulos propone una cuarta, moderna. Esta clase recorre la historia
-                  siguiendo estas funciones:
+                  {t("mc1.intro.desc")}
                 </p>
 
                 <ConceptMap
@@ -195,7 +192,7 @@ export default function WhyBitcoinPage() {
                     1
                   </div>
                   <h2 className="text-xl font-semibold tracking-tight">
-                    Reserva de Valor: La Economia de Crusoe
+                    {t("mc1.sov.title")}
                   </h2>
                 </div>
 
@@ -233,22 +230,18 @@ export default function WhyBitcoinPage() {
             content: (
               <div className="space-y-6">
                 <h3 className="text-lg font-semibold tracking-tight">
-                  Simulador: La Isla de Crusoe
+                  {t("mc1.crusoe.title")}
                 </h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">
-                  Experimenta la economia de Crusoe. Elige entre consumir todo (alta preferencia temporal)
-                  o ahorrar surplus (baja preferencia temporal). Acumula suficientes peces para invertir
-                  en tecnologia y aumentar tu produccion.
+                  {t("mc1.crusoe.desc")}
                 </p>
 
                 <CrusoeSimulator onComplete={handleCrusoeComplete} />
 
                 <div className="rounded-lg border border-border/50 bg-secondary/30 px-4 py-3">
-                  <p className="text-xs font-semibold text-foreground">Leccion clave:</p>
+                  <p className="text-xs font-semibold text-foreground">{t("mc1.crusoe.lesson_title")}</p>
                   <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                    El ahorro permite la innovacion. La innovacion requiere sacrificar consumo presente.
-                    El emprendedor es quien arriesga recursos ahorrados en ideas que pueden fallar.
-                    La civilizacion avanza cuando bajamos nuestra preferencia temporal.
+                    {t("mc1.crusoe.lesson")}
                   </p>
                 </div>
 
@@ -263,7 +256,7 @@ export default function WhyBitcoinPage() {
             content: (
               <div className="space-y-6">
                 <h3 className="text-lg font-semibold tracking-tight">
-                  Coleccionables y el Concepto de Escasez
+                  {t("mc1.scarcity.title")}
                 </h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">
                   Las sociedades especializaron el almacenamiento de valor en{" "}
@@ -340,7 +333,7 @@ export default function WhyBitcoinPage() {
                     2
                   </div>
                   <h2 className="text-xl font-semibold tracking-tight">
-                    Medio de Intercambio: De Coleccionables a Monedas
+                    {t("mc1.moe.title")}
                   </h2>
                 </div>
 
@@ -372,7 +365,7 @@ export default function WhyBitcoinPage() {
             content: (
               <div className="space-y-6">
                 <h3 className="text-lg font-semibold tracking-tight">
-                  La Trampa de la Degradacion: Inflacion y sus Efectos
+                  {t("mc1.debasement.title")}
                 </h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">
                   Cuando los gobiernos monopolizan la acunacion, enfrentan la tentacion del{" "}
@@ -440,7 +433,7 @@ export default function WhyBitcoinPage() {
                     3
                   </div>
                   <h2 className="text-xl font-semibold tracking-tight">
-                    Unidad de Cuenta: De Billetes a Reserva Fraccionaria
+                    {t("mc1.uoa.title")}
                   </h2>
                 </div>
 
@@ -495,7 +488,7 @@ export default function WhyBitcoinPage() {
                     4
                   </div>
                   <h2 className="text-xl font-semibold tracking-tight">
-                    Sistema de Control: El Panoptico Digital
+                    {t("mc1.soc.title")}
                   </h2>
                 </div>
 
@@ -547,11 +540,10 @@ export default function WhyBitcoinPage() {
             content: (
               <div className="space-y-6">
                 <h3 className="text-lg font-semibold tracking-tight">
-                  Simulador: Censura vs Resistencia
+                  {t("mc1.txsim.title")}
                 </h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">
-                  Prueba los tres sistemas de pago. Intenta enviar una donacion a un destinatario
-                  que ha sido sancionado por el sistema financiero tradicional.
+                  {t("mc1.txsim.desc")}
                 </p>
 
                 <TransactionSimulator onComplete={handleTransactionComplete} />
@@ -569,7 +561,7 @@ export default function WhyBitcoinPage() {
                 <div className="flex items-center gap-3">
                   <Bitcoin className="h-6 w-6 text-amber-500" />
                   <h2 className="text-xl font-semibold tracking-tight">
-                    Sintesis: La Virtualizacion del Dinero
+                    {t("mc1.synthesis.title")}
                   </h2>
                 </div>
 
@@ -622,10 +614,10 @@ export default function WhyBitcoinPage() {
             content: (
               <div className="space-y-6">
                 <h2 className="text-xl font-semibold tracking-tight">
-                  Lectura Recomendada
+                  {t("mc1.resources.title")}
                 </h2>
                 <p className="text-sm leading-relaxed text-muted-foreground">
-                  Los libros y textos mencionados durante la clase. Click para explorar.
+                  {t("mc1.resources.desc")}
                 </p>
 
                 <BookShelf books={BOOKS} />

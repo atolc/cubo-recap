@@ -9,6 +9,13 @@ export default function HomePage() {
 
   const masterclasses: MasterclassEntry[] = [
     {
+      slug: "2-mempool-space",
+      title: t("mc2.title"),
+      date: t("mc2.date"),
+      tags: ["Mempool", "Block Space", "Mining", "El Salvador"],
+      description: t("mc2.description"),
+    },
+    {
       slug: "1-why-bitcoin",
       title: t("mc1.title"),
       date: t("mc1.date"),

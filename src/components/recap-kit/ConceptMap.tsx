@@ -71,14 +71,9 @@ export default function ConceptMap({
                 y1={fromNode.y}
                 x2={toNode.x}
                 y2={toNode.y}
-                stroke={isActive ? "oklch(0.7 0.18 250)" : "oklch(1 0 0 / 10%)"}
+                className={isActive ? "stroke-primary" : "stroke-border"}
                 strokeWidth={isActive ? 2 : 1}
-                animate={{
-                  stroke: isActive
-                    ? "oklch(0.7 0.18 250)"
-                    : "oklch(1 0 0 / 10%)",
-                  strokeWidth: isActive ? 2 : 1,
-                }}
+                animate={{ strokeWidth: isActive ? 2 : 1 }}
                 transition={{ duration: 0.2 }}
               />
               {edge.label && (
@@ -114,16 +109,11 @@ export default function ConceptMap({
                 width={100}
                 height={36}
                 rx={8}
-                fill={
+                className={cn(
                   isActive
-                    ? "oklch(0.7 0.18 250 / 20%)"
-                    : "oklch(0.17 0.01 260)"
-                }
-                stroke={
-                  isActive
-                    ? "oklch(0.7 0.18 250 / 60%)"
-                    : "oklch(1 0 0 / 8%)"
-                }
+                    ? "fill-primary/20 stroke-primary/60"
+                    : "fill-card stroke-border"
+                )}
                 strokeWidth={1}
                 animate={{
                   opacity: dimmed ? 0.3 : 1,

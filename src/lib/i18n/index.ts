@@ -1,0 +1,29 @@
+// ═══════════════════════════════════════════════════════════════════════════
+// 📦 TRANSLATIONS INDEX — Combina todas las traducciones
+// ═══════════════════════════════════════════════════════════════════════════
+
+import type { Locale } from "../i18n";
+import { commonTranslations } from "./common";
+import { recap1Translations } from "./recap-1-why-bitcoin";
+import { recap2Translations } from "./recap-2-mempool-space";
+
+/**
+ * Combina todas las traducciones en un solo objeto por locale
+ * Esta función se ejecuta una sola vez al momento de la importación
+ */
+function mergeTranslations(): Record<Locale, Record<string, string>> {
+  return {
+    es: {
+      ...commonTranslations.es,
+      ...recap1Translations.es,
+      ...recap2Translations.es,
+    },
+    en: {
+      ...commonTranslations.en,
+      ...recap1Translations.en,
+      ...recap2Translations.en,
+    },
+  };
+}
+
+export const translations = mergeTranslations();
