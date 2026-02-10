@@ -19,6 +19,8 @@ interface CrusoeState {
   techLevel: number;
 }
 
+const CONSUMPTION = 7;
+
 const TECH = [
   { name: "Manos", icon: "hand", production: 10, cost: 0 },
   { name: "Red de pesca", icon: "net", production: 15, cost: 20 },
@@ -60,7 +62,7 @@ export default function CrusoeSimulator({
     }
 
     if (action === "consume") {
-      setState((prev) => ({ ...prev, day: prev.day + 1, storage: 0 }));
+      setState((prev) => ({ ...prev, day: prev.day + 1 }));
       setMessage(
         storm
           ? `Tormenta! Solo pescaste ${fishCaught}. Te lo comiste todo. Sin ahorros.`
@@ -69,16 +71,16 @@ export default function CrusoeSimulator({
       setMessageType("danger");
     } else {
       setState((prev) => {
-        if (fishCaught >= 10) {
-          const surplus = fishCaught - 10;
+        if (fishCaught >= CONSUMPTION) {
+          const surplus = fishCaught - CONSUMPTION;
           const newMsg = storm
-            ? `Tormenta! Solo ${fishCaught} peces. Comiste 10, ahorraste ${surplus}.`
-            : `Pescaste ${fishCaught}. Comiste 10, ahorraste ${surplus}.`;
+            ? `Tormenta! Solo ${fishCaught} peces. Comiste ${CONSUMPTION}, ahorraste ${surplus}.`
+            : `Pescaste ${fishCaught}. Comiste ${CONSUMPTION}, ahorraste ${surplus}.`;
           setMessage(newMsg);
-          setMessageType("success");
+          setMessageType(surplus > 0 ? "success" : "info");
           return { ...prev, day: prev.day + 1, storage: prev.storage + surplus };
         } else {
-          const deficit = 10 - fishCaught;
+          const deficit = CONSUMPTION - fishCaught;
           if (prev.storage >= deficit) {
             setMessage(
               `Tormenta! Solo ${fishCaught} peces. Usaste ${deficit} de tus ahorros para sobrevivir.`
@@ -177,7 +179,7 @@ export default function CrusoeSimulator({
             Baja Preferencia Temporal
           </span>
           <span className="text-[10px] text-muted-foreground">
-            Comer minimo, ahorrar surplus
+            Comer {CONSUMPTION}, ahorrar el resto
           </span>
         </motion.button>
       </div>

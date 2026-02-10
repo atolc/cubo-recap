@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { motion } from "framer-motion";
-import { ArrowLeft, BookOpen, Bitcoin } from "lucide-react";
+import { ArrowLeft, BookOpen, Bitcoin, RotateCcw } from "lucide-react";
 import Link from "next/link";
 
 import ProgressCheckpoint from "@/components/recap-kit/ProgressCheckpoint";
@@ -18,7 +18,12 @@ import MetalComparison from "@/components/recap-kit/MetalComparison";
 import BookShelf from "@/components/recap-kit/BookShelf";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { markSectionComplete, markRecapComplete } from "@/lib/gamification";
+import {
+  markSectionComplete,
+  markRecapComplete,
+  getRecapProgress,
+  resetProgress,
+} from "@/lib/gamification";
 
 const SLUG = "1-why-bitcoin";
 
@@ -52,6 +57,19 @@ const BOOKS = [
 
 export default function WhyBitcoinPage() {
   const [completed, setCompleted] = useState<string[]>([]);
+
+  useEffect(() => {
+    const saved = getRecapProgress(SLUG);
+    if (saved && saved.completedSections.length > 0) {
+      setCompleted(saved.completedSections);
+    }
+  }, []);
+
+  const handleReset = () => {
+    resetProgress();
+    setCompleted([]);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   const handleSectionVisible = useCallback(
     (sectionId: string) => {
@@ -658,6 +676,13 @@ export default function WhyBitcoinPage() {
         >
           ← Volver al timeline
         </Link>
+        <button
+          onClick={handleReset}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-border/50 bg-secondary/30 px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive hover:border-destructive/30"
+        >
+          <RotateCcw className="h-3 w-3" />
+          Reiniciar progreso
+        </button>
       </div>
     </div>
   );
