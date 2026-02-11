@@ -9,6 +9,13 @@ export default function HomePage() {
 
   const masterclasses: MasterclassEntry[] = [
     {
+      slug: "3-how-bitcoin",
+      title: t("mc3.title"),
+      date: t("mc3.date"),
+      tags: ["Cryptography", "Privacy", "eCash", "UTXO", "Cypherpunks"],
+      description: t("mc3.description"),
+    },
+    {
       slug: "2-mempool-space",
       title: t("mc2.title"),
       date: t("mc2.date"),
@@ -29,7 +36,7 @@ export default function HomePage() {
       <HeroSection />
 
       <section id="timeline" className="scroll-mt-20 px-4 pb-24 sm:px-6">
-        <div className="mx-auto max-w-3xl mb-12">
+        <div className="mx-auto max-w-3xl mb-12 mt-12 text-center">
           <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
             {t("landing.timeline")}
           </p>

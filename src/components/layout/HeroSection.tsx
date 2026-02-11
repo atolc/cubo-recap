@@ -26,7 +26,7 @@ export default function HeroSection() {
   ];
 
   return (
-    <section className="relative flex min-h-[70vh] flex-col items-center justify-center px-4 sm:px-6 text-center">
+    <section className="relative flex min-h-[70vh] flex-col pt-4 items-center justify-center px-4 sm:px-6 text-center">
       {/* Subtle gradient background */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute left-1/2 top-1/3 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/5 blur-[120px]" />
