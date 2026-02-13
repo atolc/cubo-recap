@@ -9,6 +9,13 @@ export default function HomePage() {
 
   const masterclasses: MasterclassEntry[] = [
     {
+      slug: "4-where-bitcoin",
+      title: t("mc4.title"),
+      date: t("mc4.date"),
+      tags: ["Timechain", "Mining", "Halving", "Lightning", "Scalability"],
+      description: t("mc4.description"),
+    },
+    {
       slug: "3-how-bitcoin",
       title: t("mc3.title"),
       date: t("mc3.date"),
