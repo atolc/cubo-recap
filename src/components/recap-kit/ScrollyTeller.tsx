@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
 import { cn } from "@/lib/utils";
 
@@ -43,9 +43,11 @@ function ScrollyBlock({
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-20% 0px -20% 0px" });
 
-  if (isInView && onVisible) {
-    onVisible(section.id);
-  }
+  useEffect(() => {
+    if (isInView && onVisible) {
+      onVisible(section.id);
+    }
+  }, [isInView, onVisible, section.id]);
 
   return (
     <motion.div
