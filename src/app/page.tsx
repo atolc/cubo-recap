@@ -9,6 +9,27 @@ export default function HomePage() {
 
   const masterclasses: MasterclassEntry[] = [
     {
+      slug: "8-lightning-protocol",
+      title: t("mc8.title"),
+      date: t("mc8.date"),
+      tags: ["Lightning", "HTLC", "Canales", "Liquidez", "L402"],
+      description: t("mc8.description"),
+    },
+    {
+      slug: "7-internet-infrastructure",
+      title: t("mc7.title"),
+      date: t("mc7.date"),
+      tags: ["Internet", "BGP", "Infrastructure", "Networking", "Security"],
+      description: t("mc7.description"),
+    },
+    {
+      slug: "6-protocolo-bitcoin",
+      title: t("mc6.title"),
+      date: t("mc6.date"),
+      tags: ["Bitcoin Core", "C++", "Protocol", "Contributing", "BIPs"],
+      description: t("mc6.description"),
+    },
+    {
       slug: "5-temporal-preference",
       title: t("mc5.title"),
       date: t("mc5.date"),
