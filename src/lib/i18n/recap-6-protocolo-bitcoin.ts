@@ -13,6 +13,25 @@ export const recap6Translations = {
     "mc6.speaker": "Ponente: Jon (colaborador Bitcoin Core)",
     "mc6.location": "Clases Magistrales",
 
+    "mc6.summary": "Bitcoin Core es la implementación de referencia del protocolo Bitcoin. La especificación definitiva es la implementación: el código es la fuente de verdad. Esta clase recorre la estructura del codebase C++: puntos de entrada (bitcoin.cpp, init.cpp, chainparams), primitivas de transacciones (COutPoint, CTxIn, CTxOut), el motor de scripts, bloques y árboles de Merkle, validación y UTXO set, red P2P y mempool. Para contribuir: revisa primero las PRs de otros; el código gana las discusiones.",
+
+    "mc6.card.intro.title": "Filosofía y Usa la Fuente",
+    "mc6.card.intro.desc": "La especificación es la implementación. Bitcoin Core, BIPs, revisar antes de codificar.",
+    "mc6.card.file-map.title": "Mapa del Codebase",
+    "mc6.card.file-map.desc": "Explorador interactivo de la estructura de Bitcoin Core. doc/, src/, primitivas.",
+    "mc6.card.transactions.title": "Transacciones y Scripts",
+    "mc6.card.transactions.desc": "COutPoint, CTxIn, CTxOut. EvalScript e interpreter.cpp. Opcodes y miniscript.",
+    "mc6.card.merkle-tree.title": "Árbol de Merkle",
+    "mc6.card.merkle-tree.desc": "Miles de transacciones en 32 bytes. Prueba de inclusión O(log n). Demo interactiva.",
+    "mc6.card.consensus.title": "Consenso: Bloques, PoW, Validación",
+    "mc6.card.consensus.desc": "CBlockHeader, ComputeMerkleRoot, CheckBlock, ConnectBlock. UTXO set y Chainstate.",
+    "mc6.card.network.title": "Red P2P y Mempool",
+    "mc6.card.network.desc": "net.cpp y net_processing. ProcessMessage. txmempool y CreateNewBlock.",
+    "mc6.card.contribuir.title": "Cómo Contribuir",
+    "mc6.card.contribuir.desc": "Revisar PRs, capital social, iniciativa. Flujo de contribución y Q&A.",
+    "mc6.card.resources.title": "Recursos",
+    "mc6.card.resources.desc": "Documentación, productividad, enlaces útiles para desarrolladores.",
+
     // Tabs
     "mc6.tab.philosophy": "Filosofía",
     "mc6.tab.structure": "Estructura",
@@ -187,6 +206,25 @@ export const recap6Translations = {
     "mc6.lecture": "Plan B Program — Lecture 6",
     "mc6.speaker": "Speaker: Jon (Bitcoin Core contributor)",
     "mc6.location": "Masterclasses",
+
+    "mc6.summary": "Bitcoin Core is the reference implementation of the Bitcoin protocol. The definitive specification is the implementation: the code is the source of truth. This lecture walks through the C++ codebase structure: entry points (bitcoin.cpp, init.cpp, chainparams), transaction primitives (COutPoint, CTxIn, CTxOut), the script engine, blocks and Merkle trees, validation and UTXO set, P2P network and mempool. To contribute: review others' PRs first; the code wins the arguments.",
+
+    "mc6.card.intro.title": "Philosophy & Use the Source",
+    "mc6.card.intro.desc": "The specification is the implementation. Bitcoin Core, BIPs, review before coding.",
+    "mc6.card.file-map.title": "Codebase Map",
+    "mc6.card.file-map.desc": "Interactive explorer of Bitcoin Core structure. doc/, src/, primitives.",
+    "mc6.card.transactions.title": "Transactions & Scripts",
+    "mc6.card.transactions.desc": "COutPoint, CTxIn, CTxOut. EvalScript and interpreter.cpp. Opcodes and miniscript.",
+    "mc6.card.merkle-tree.title": "Merkle Tree",
+    "mc6.card.merkle-tree.desc": "Thousands of transactions in 32 bytes. O(log n) inclusion proof. Interactive demo.",
+    "mc6.card.consensus.title": "Consensus: Blocks, PoW, Validation",
+    "mc6.card.consensus.desc": "CBlockHeader, ComputeMerkleRoot, CheckBlock, ConnectBlock. UTXO set and Chainstate.",
+    "mc6.card.network.title": "P2P Network & Mempool",
+    "mc6.card.network.desc": "net.cpp and net_processing. ProcessMessage. txmempool and CreateNewBlock.",
+    "mc6.card.contribuir.title": "How to Contribute",
+    "mc6.card.contribuir.desc": "Review PRs, social capital, initiative. Contribution flow and Q&A.",
+    "mc6.card.resources.title": "Resources",
+    "mc6.card.resources.desc": "Documentation, productivity, useful links for developers.",
 
     // Tabs
     "mc6.tab.philosophy": "Philosophy",

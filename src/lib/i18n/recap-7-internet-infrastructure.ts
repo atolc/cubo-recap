@@ -13,6 +13,21 @@ export const recap7Translations = {
     "mc7.speaker": "Ponente: Michelle (KTO Miner, Cofundadora Nodel)",
     "mc7.location": "Clases Magistrales",
 
+    "mc7.summary": "Internet no es un solo sistema centralizado: son más de 100.000 redes independientes sin autoridad central. Para entender Bitcoin — y sus riesgos a nivel de red — hay que entender la infraestructura subyacente: ARPANET, TCP/IP, conmutación de paquetes, cables submarinos vs. satélites, BGP como protocolo de enrutamiento global, y por qué incidentes como el secuestro de MyEtherWallet o el error de Telecom Malaysia importan. Esta clase recorre orígenes, fundamentos, BGP en profundidad, confianza y defensas (RPKI, MANRS), y cómo implementar tu propia presencia en internet.",
+
+    "mc7.card.origins.title": "Orígenes de Internet",
+    "mc7.card.origins.desc": "Por qué importa. ARPANET, TCP/IP. Circuitos vs. paquetes. Cables vs. satélites.",
+    "mc7.card.fundamentals.title": "Fundamentos de Red",
+    "mc7.card.fundamentals.desc": "FAI, peering, tránsito. Hub, switch, router. ASN y RIRs.",
+    "mc7.card.bgp.title": "BGP en Profundidad",
+    "mc7.card.bgp.desc": "RIB vs FIB. AS Path, Local Preference. Tránsito vs peering.",
+    "mc7.card.security.title": "Seguridad y Confianza",
+    "mc7.card.security.desc": "Incidentes reales. RPKI. MANRS. Defensas contra secuestro BGP.",
+    "mc7.card.implementation.title": "Implementación Práctica",
+    "mc7.card.implementation.desc": "Obtener ASN e IPs. RIRs. Autoalojarse. Anycast.",
+    "mc7.card.resources.title": "Recursos",
+    "mc7.card.resources.desc": "Enlaces, documentación y lecturas recomendadas.",
+
     // Tabs
     "mc7.tab.origins": "Orígenes",
     "mc7.tab.fundamentals": "Fundamentos",
@@ -148,6 +163,15 @@ export const recap7Translations = {
     "mc7.rpki.desc": "RPKI: bases de datos con mensajes firmados que certifican qué ASN puede anunciar qué red.",
     "mc7.rpki.states": "Valid: coincide. Invalid: debería rechazarse. Unknown: no hay entrada.",
     "mc7.rpki.deployment": "~50% rutas con firma. ~30% redes verifican. ~15% rechazan inválidas.",
+    "mc7.rpki.2026": "2026: >50% rutas con ROAs, ~75% del tráfico hacia rutas firmadas. Sparkle (Tier-1) y otros rechazan prefijos RPKI-inválidos.",
+    "mc7.rpki.stealthy": "Riesgo (NDSS 2026): el despliegue parcial de ROV permite 'secuestros BGP sigilosos' en redes legacy no validadas.",
+
+    // Quiz security (RPKI)
+    "mc7.quiz4.q": "¿Qué hace RPKI para mejorar la seguridad BGP?",
+    "mc7.quiz4.a": "RPKI certifica qué ASN puede anunciar qué bloque IP (ROA). Las redes con ROV verifican y rechazan anuncios inválidos. En 2026, Tier-1 como Sparkle rechazan prefijos inválidos.",
+
+    "mc7.fc.rpki.front": "¿Qué es RPKI?",
+    "mc7.fc.rpki.back": "Infraestructura de claves públicas para certificar el origen de rutas. Los ROAs firman qué ASN puede anunciar qué bloque. ROV (Route Origin Validation) rechaza anuncios no autorizados.",
 
     "mc7.selfhost.title": "Convertirse en Parte de Internet",
     "mc7.selfhost.homelab": "Home Lab: ordenadores, switches, fibra.",
@@ -157,6 +181,13 @@ export const recap7Translations = {
     "mc7.anycast.title": "Anycast",
     "mc7.anycast.desc": "Unicast: un bloque, una ubicación. Anycast: mismo bloque en múltiples ubicaciones. Ping desde distintos sitios → servidor más cercano.",
     "mc7.anycast.uses": "Distribución geográfica, resiliencia, absorción DDoS.",
+
+    // Quiz implementation
+    "mc7.quiz5.q": "¿Por qué Anycast es útil para servicios como nodos Bitcoin?",
+    "mc7.quiz5.a": "Anuncias el mismo bloque en múltiples ubicaciones. El tráfico llega al servidor más cercano: distribución geográfica, resiliencia si una cae, y absorción de DDoS.",
+
+    "mc7.fc.anycast.front": "¿Qué es Anycast?",
+    "mc7.fc.anycast.back": "Anunciar el mismo bloque IP en múltiples ubicaciones. Ping desde distintos sitios → servidor más cercano. Usado para DNS, CDN, nodos Bitcoin.",
 
     "mc7.manrs.title": "MANRS y la Comunidad",
     "mc7.manrs.desc": "MANRS: Mutually Agreed Norms for Routing Security. Lista ISPs con filtrado adecuado. +1000 participantes. NOGs en casi todos los países.",
@@ -188,6 +219,21 @@ export const recap7Translations = {
     "mc7.lecture": "Plan B Program — Lecture 7",
     "mc7.speaker": "Speaker: Michelle (KTO Miner, Co-founder Nodel)",
     "mc7.location": "Masterclasses",
+
+    "mc7.summary": "The Internet is not a single centralized system: it is over 100,000 independent networks with no central authority. To understand Bitcoin — and its risks at the network level — you need to understand the underlying infrastructure: ARPANET, TCP/IP, packet switching, submarine cables vs. satellites, BGP as the global routing protocol, and why incidents like the MyEtherWallet hijack or Telecom Malaysia's error matter. This lecture covers origins, fundamentals, BGP in depth, trust and defenses (RPKI, MANRS), and how to implement your own presence on the internet.",
+
+    "mc7.card.origins.title": "Origins of the Internet",
+    "mc7.card.origins.desc": "Why it matters. ARPANET, TCP/IP. Circuits vs. packets. Cables vs. satellites.",
+    "mc7.card.fundamentals.title": "Network Fundamentals",
+    "mc7.card.fundamentals.desc": "FAI, peering, transit. Hub, switch, router. ASN and RIRs.",
+    "mc7.card.bgp.title": "BGP in Depth",
+    "mc7.card.bgp.desc": "RIB vs FIB. AS Path, Local Preference. Transit vs peering.",
+    "mc7.card.security.title": "Security and Trust",
+    "mc7.card.security.desc": "Real incidents. RPKI. MANRS. Defenses against BGP hijacking.",
+    "mc7.card.implementation.title": "Practical Implementation",
+    "mc7.card.implementation.desc": "Obtaining ASN and IPs. RIRs. Self-hosting. Anycast.",
+    "mc7.card.resources.title": "Resources",
+    "mc7.card.resources.desc": "Links, documentation and recommended readings.",
 
     // Tabs
     "mc7.tab.origins": "Origins",
@@ -324,6 +370,15 @@ export const recap7Translations = {
     "mc7.rpki.desc": "RPKI: databases with signed messages certifying which ASN can announce which network.",
     "mc7.rpki.states": "Valid: matches. Invalid: should reject. Unknown: no entry.",
     "mc7.rpki.deployment": "~50% routes with signature. ~30% networks verify. ~15% reject invalid.",
+    "mc7.rpki.2026": "2026: >50% routes with ROAs, ~75% of traffic to signed routes. Sparkle (Tier-1) and others reject RPKI-invalid prefixes.",
+    "mc7.rpki.stealthy": "Risk (NDSS 2026): partial ROV deployment enables 'stealthy BGP hijacks' on unvalidated legacy networks.",
+
+    // Quiz security (RPKI)
+    "mc7.quiz4.q": "What does RPKI do to improve BGP security?",
+    "mc7.quiz4.a": "RPKI certifies which ASN can announce which IP block (ROA). Networks with ROV verify and reject invalid announcements. In 2026, Tier-1 like Sparkle reject invalid prefixes.",
+
+    "mc7.fc.rpki.front": "What is RPKI?",
+    "mc7.fc.rpki.back": "Public key infrastructure for certifying route origins. ROAs sign which ASN can announce which block. ROV (Route Origin Validation) rejects unauthorized announcements.",
 
     "mc7.selfhost.title": "Becoming Part of the Internet",
     "mc7.selfhost.homelab": "Home Lab: computers, switches, fiber.",
@@ -333,6 +388,13 @@ export const recap7Translations = {
     "mc7.anycast.title": "Anycast",
     "mc7.anycast.desc": "Unicast: one block, one location. Anycast: same block in multiple locations. Ping from different places → nearest server.",
     "mc7.anycast.uses": "Geographic distribution, resilience, DDoS absorption.",
+
+    // Quiz implementation
+    "mc7.quiz5.q": "Why is Anycast useful for services like Bitcoin nodes?",
+    "mc7.quiz5.a": "You announce the same block in multiple locations. Traffic reaches the nearest server: geographic distribution, resilience if one fails, and DDoS absorption.",
+
+    "mc7.fc.anycast.front": "What is Anycast?",
+    "mc7.fc.anycast.back": "Announcing the same IP block in multiple locations. Ping from different places → nearest server. Used for DNS, CDN, Bitcoin nodes.",
 
     "mc7.manrs.title": "MANRS and Community",
     "mc7.manrs.desc": "MANRS: Mutually Agreed Norms for Routing Security. Lists ISPs with proper filtering. 1000+ participants. NOGs in almost every country.",

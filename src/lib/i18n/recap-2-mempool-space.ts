@@ -12,6 +12,19 @@ export const recap2Translations = {
     "mc2.lecture": "Plan B Program — Lecture 2",
     "mc2.speaker": "Ponente: Wiz (Co-fundador de Mempool.space)",
     "mc2.location": "Bitcoin Office, El Salvador",
+    "mc2.summary": "Mempool.space evolucionó desde un proyecto hobby hasta convertirse en estándar de la industria para explorar la blockchain de Bitcoin. Esta masterclass explora el mercado de espacio de bloque — un recurso finito donde la demanda supera la oferta — el Acelerador que actúa como intermediario entre usuarios y pools de minería, y la expansión del proyecto en El Salvador.",
+    
+    // Cards (landing)
+    "mc2.card.intro.title": "Qué es Mempool.space y el Mercado de Bloque",
+    "mc2.card.intro.desc": "Explorador de bloques open-source. La tesis del mercado de espacio de bloque: oferta finita, demanda creciente. Crecimiento e integraciones empresariales.",
+    "mc2.card.phases.title": "Fases de la Minería",
+    "mc2.card.phases.desc": "Evolución histórica: cero comisiones, prioridad por edad, comisiones in-band, y el modelo híbrido actual con aceleración out-of-band.",
+    "mc2.card.accelerator.title": "Acelerador de Mempool",
+    "mc2.card.accelerator.desc": "El modelo Uber de la minería. Cómo funcionan las comisiones out-of-band. Demo interactiva del proceso de aceleración.",
+    "mc2.card.elsalvador.title": "Presencia en El Salvador",
+    "mc2.card.elsalvador.desc": "Infraestructura en Data Trust, Mempool Holdings, bitcoin.gov y la integración con el ecosistema Bitcoin del país.",
+    "mc2.card.resources.title": "Preguntas, Recursos y Cierre",
+    "mc2.card.resources.desc": "Q&A técnico, recursos para profundizar y compromiso con la adopción global desde El Salvador.",
     
     // Secciones
     "mc2.intro.title": "Historia del Proyecto",
@@ -52,9 +65,11 @@ export const recap2Translations = {
     // Quiz
     "mc2.quiz1.q": "¿Qué describe mejor el modelo de negocio del Mempool Accelerator?",
     "mc2.quiz1.a": "Mempool actúa como intermediario (modelo Uber) entre usuarios y pools de minería. El usuario paga a Mempool, quien retransmite la solicitud a pools que representan más del 85% del hashrate global.",
+    "mc2.quiz1.opt_b": "Mempool actúa como intermediario (modelo Uber) entre usuarios y pools de minería, cubriendo más del 85% del hashrate global.",
     
     "mc2.quiz2.q": "¿Qué sucederá cuando el subsidio de bloque de Bitcoin tienda a cero?",
     "mc2.quiz2.a": "Las comisiones de transacción deberán reemplazar el subsidio para mantener el presupuesto de seguridad de la red. Transactar en la capa base será muy costoso, empujando a los usuarios hacia capas secundarias (Lightning, Liquid).",
+    "mc2.quiz2.opt_b": "Las comisiones deben reemplazar el subsidio para mantener la seguridad; la capa base será muy costosa.",
     
     // Accelerator UI
     "mc2.acc.title": "Mempool Accelerator",
@@ -103,6 +118,19 @@ export const recap2Translations = {
     "mc2.lecture": "Plan B Program — Lecture 2",
     "mc2.speaker": "Speaker: Wiz (Co-founder of Mempool.space)",
     "mc2.location": "Bitcoin Office, El Salvador",
+    "mc2.summary": "Mempool.space evolved from a hobby project to an industry standard for exploring the Bitcoin blockchain. This masterclass explores the block space market — a finite resource where demand exceeds supply — the Accelerator that acts as intermediary between users and mining pools, and the project's expansion in El Salvador.",
+    
+    // Cards (landing)
+    "mc2.card.intro.title": "What is Mempool.space and the Block Market",
+    "mc2.card.intro.desc": "Open-source block explorer. The block space market thesis: finite supply, growing demand. Growth and enterprise integrations.",
+    "mc2.card.phases.title": "Mining Phases",
+    "mc2.card.phases.desc": "Historical evolution: zero fees, priority by age, in-band fees, and the current hybrid model with out-of-band acceleration.",
+    "mc2.card.accelerator.title": "Mempool Accelerator",
+    "mc2.card.accelerator.desc": "The Uber model of mining. How out-of-band fees work. Interactive demo of the acceleration process.",
+    "mc2.card.elsalvador.title": "Presence in El Salvador",
+    "mc2.card.elsalvador.desc": "Infrastructure at Data Trust, Mempool Holdings, bitcoin.gov and integration with the country's Bitcoin ecosystem.",
+    "mc2.card.resources.title": "Questions, Resources and Closing",
+    "mc2.card.resources.desc": "Technical Q&A, resources to go deeper, and commitment to global adoption from El Salvador.",
     
     // Sections
     "mc2.intro.title": "Project History",
@@ -143,9 +171,11 @@ export const recap2Translations = {
     // Quiz
     "mc2.quiz1.q": "What best describes the Mempool Accelerator business model?",
     "mc2.quiz1.a": "Mempool acts as an intermediary (Uber model) between users and mining pools. The user pays Mempool, which relays the request to pools representing over 85% of global hashrate.",
+    "mc2.quiz1.opt_b": "Mempool acts as intermediary (Uber model) between users and mining pools, covering over 85% of global hashrate.",
     
     "mc2.quiz2.q": "What will happen when Bitcoin's block subsidy approaches zero?",
     "mc2.quiz2.a": "Transaction fees must replace the subsidy to maintain the network's security budget. Transacting on the base layer will be very expensive, pushing users toward secondary layers (Lightning, Liquid).",
+    "mc2.quiz2.opt_b": "Fees must replace the subsidy to maintain security; the base layer will be very expensive.",
     
     // Accelerator UI
     "mc2.acc.title": "Mempool Accelerator",

@@ -12,7 +12,19 @@ export const recap4Translations = {
     "mc4.lecture": "Plan B Program — Lecture 4",
     "mc4.speaker": "Ponente: Giacomo Zucco",
     "mc4.location": "CUBO+, El Salvador",
-
+    "mc4.summary": "La blockchain de Bitcoin es una cadena de tiempo descentralizada. Esta clase explora los árboles de Merkle, la prueba de trabajo, la ecuación del halving, el ajuste de dificultad, el dilema de escalabilidad (modelo de la bañera) y Lightning Network como solución de segunda capa.",
+    "mc4.card.timechain.title": "Timechain y Árboles de Merkle",
+    "mc4.card.timechain.desc": "Blockchain como cadena de tiempo. El modelo del periódico. Árboles de Merkle para verificación eficiente.",
+    "mc4.card.mining.title": "Minería, Halving y Dificultad",
+    "mc4.card.mining.desc": "Proof of Work, la ecuación de 21 millones, halving cada 210k bloques. Ajuste de dificultad.",
+    "mc4.card.scalability.title": "Escalabilidad: El Modelo de la Bañera",
+    "mc4.card.scalability.desc": "Bloques pequeños vs grandes. El trade-off entre custodia y validación centralizada.",
+    "mc4.card.lightning.title": "Lightning Network",
+    "mc4.card.lightning.desc": "Canales de pago, HTLCs, routing, multipath y privacidad.",
+    "mc4.card.adoption.title": "Adopción y Volatilidad",
+    "mc4.card.adoption.desc": "Power Law, Gresham, ciclos de precio y Tether.",
+    "mc4.card.resources.title": "Recursos",
+    "mc4.card.resources.desc": "Lecturas y próximos pasos.",
     // Tabs
     "mc4.tab.timechain": "Timechain",
     "mc4.tab.mining": "Minería & Escasez",
@@ -86,6 +98,7 @@ export const recap4Translations = {
 
     "mc4.halving.title": "El Halving y la Ecuación de Satoshi",
     "mc4.halving.desc": "Cada 210,000 bloques, la recompensa se divide por dos. Los primeros 210,000 bloques: 50 BTC. Los siguientes: 25 BTC. Luego 12.5, 6.25... hasta llegar a 1 satoshi y después cero. Esta serie converge a exactamente 21 millones de BTC.",
+    "mc4.halving.current": "Post-halving 2024: la recompensa actual es 3.125 BTC por bloque. La dificultad superó 148T hashes en 2025; el hashrate alcanzó récords de ~1.150 TH/s.",
 
     "mc4.satoshi.title": "Satoshis y Bitcoins",
     "mc4.satoshi.desc": "El satoshi es la unidad fundamental e indivisible del protocolo, como un átomo de oro. El bitcoin (100 millones de satoshis) es una unidad convencional, como un gramo de oro. Puedes medir en gramos, kilos o toneladas, pero no puedes tener medio átomo.",
@@ -240,6 +253,10 @@ export const recap4Translations = {
     "mc4.quiz4.q": "¿Por qué Lightning Network mejora la privacidad respecto a on-chain?",
     "mc4.quiz4.a": "En Lightning, cada nodo intermediario solo conoce a sus vecinos directos, no el origen ni el destino del pago. Con Blinded Paths, ni siquiera el remitente conoce la ruta completa. Además, los pagos no quedan registrados en la blockchain pública.",
 
+    // Quiz adoption (Gresham)
+    "mc4.quiz5.q": "¿Qué barrera dificulta el uso de Bitcoin como medio de intercambio cotidiano cuando el precio sube?",
+    "mc4.quiz5.a": "La Ley de Gresham: el dinero malo desplaza al bueno. Cuando Bitcoin se aprecia, la gente gasta primero el fiat (dinero malo) y ahorra Bitcoin (dinero bueno). Esto dificulta el comercio con Bitcoin, aunque los comerciantes pueden ofrecer descuentos por recibirlo.",
+
     // FlashCards tab 4
     "mc4.fc.lightning.front": "¿Qué es Lightning Network?",
     "mc4.fc.lightning.back": "Una segunda capa sobre Bitcoin que permite pagos instantáneos, baratos y privados usando canales de pago fuera de la cadena. Los pagos se enrutan a través de múltiples saltos usando contratos atómicos (HTLCs). Solo se usa la blockchain para abrir/cerrar canales.",
@@ -264,7 +281,19 @@ export const recap4Translations = {
     "mc4.lecture": "Plan B Program — Lecture 4",
     "mc4.speaker": "Speaker: Giacomo Zucco",
     "mc4.location": "CUBO+, El Salvador",
-
+    "mc4.summary": "Bitcoin's blockchain is a decentralized time chain. This class explores Merkle trees, proof of work, the halving equation, difficulty adjustment, the scalability dilemma (bathtub model), and Lightning Network as a second-layer solution.",
+    "mc4.card.timechain.title": "Timechain and Merkle Trees",
+    "mc4.card.timechain.desc": "Blockchain as time chain. The newspaper model. Merkle trees for efficient verification.",
+    "mc4.card.mining.title": "Mining, Halving and Difficulty",
+    "mc4.card.mining.desc": "Proof of Work, the 21 million equation, halving every 210k blocks. Difficulty adjustment.",
+    "mc4.card.scalability.title": "Scalability: The Bathtub Model",
+    "mc4.card.scalability.desc": "Small vs large blocks. The trade-off between custody and centralized validation.",
+    "mc4.card.lightning.title": "Lightning Network",
+    "mc4.card.lightning.desc": "Payment channels, HTLCs, routing, multipath and privacy.",
+    "mc4.card.adoption.title": "Adoption & Volatility",
+    "mc4.card.adoption.desc": "Power Law, Gresham, price cycles and Tether.",
+    "mc4.card.resources.title": "Resources",
+    "mc4.card.resources.desc": "Readings and next steps.",
     // Tabs
     "mc4.tab.timechain": "Timechain",
     "mc4.tab.mining": "Mining & Scarcity",
@@ -338,6 +367,7 @@ export const recap4Translations = {
 
     "mc4.halving.title": "The Halving & Satoshi's Equation",
     "mc4.halving.desc": "Every 210,000 blocks, the reward is halved. First 210,000 blocks: 50 BTC. Next: 25 BTC. Then 12.5, 6.25... until reaching 1 satoshi and then zero. This series converges to exactly 21 million BTC.",
+    "mc4.halving.current": "Post-2024 halving: current reward is 3.125 BTC per block (~312,500 sats). Difficulty exceeded 148T hashes in 2025; hashrate hit records of ~1,150 TH/s.",
 
     "mc4.satoshi.title": "Satoshis and Bitcoins",
     "mc4.satoshi.desc": "The satoshi is the fundamental, indivisible unit of the protocol, like an atom of gold. The bitcoin (100 million satoshis) is a conventional unit, like a gram of gold. You can measure in grams, kilos, or tons, but you can't have half an atom.",
@@ -491,6 +521,10 @@ export const recap4Translations = {
     // Quiz tab 4
     "mc4.quiz4.q": "Why does Lightning Network improve privacy compared to on-chain?",
     "mc4.quiz4.a": "In Lightning, each intermediary node only knows its direct neighbors, not the payment's origin or destination. With Blinded Paths, even the sender doesn't know the full route. Plus, payments aren't recorded on the public blockchain.",
+
+    // Quiz adoption (Gresham)
+    "mc4.quiz5.q": "What barrier hinders Bitcoin's use as an everyday medium of exchange when the price rises?",
+    "mc4.quiz5.a": "Gresham's Law: bad money drives out good. When Bitcoin appreciates, people spend fiat (bad money) first and save Bitcoin (good money). This hinders Bitcoin commerce, though merchants may offer discounts for receiving it.",
 
     // FlashCards tab 4
     "mc4.fc.lightning.front": "What is Lightning Network?",

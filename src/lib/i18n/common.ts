@@ -42,6 +42,13 @@ export const commonTranslations = {
     "recap.reset": "Reiniciar progreso",
     "recap.complete": "Marcar recap como completado",
     "recap.completed": "Recap completado!",
+    "recap.summary.title": "Resumen",
+    "recap.toc.title": "Índice",
+    "recap.sections": "Secciones",
+    "recap.interactive": "Interactivo",
+    "recap.prev_section": "Sección Anterior",
+    "recap.next_section": "Sección Siguiente",
+    "recap.back_to_recap": "Volver al recap",
     
     // FlashCard
     "flashcard.reveal": "Click para revelar",
@@ -93,6 +100,13 @@ export const commonTranslations = {
     "recap.reset": "Reset progress",
     "recap.complete": "Mark recap as completed",
     "recap.completed": "Recap completed!",
+    "recap.summary.title": "Summary",
+    "recap.toc.title": "Table of Contents",
+    "recap.sections": "Sections",
+    "recap.interactive": "Interactive",
+    "recap.prev_section": "Previous Section",
+    "recap.next_section": "Next Section",
+    "recap.back_to_recap": "Back to recap",
     
     // FlashCard
     "flashcard.reveal": "Click to reveal",

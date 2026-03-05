@@ -12,6 +12,19 @@ export const recap3Translations = {
     "mc3.lecture": "Plan B Program — Lecture 3",
     "mc3.speaker": "Ponente: Giacomo Zucco",
     "mc3.location": "CUBO+, El Salvador",
+    "mc3.summary": "El dinero se virtualizó progresivamente: de objetos físicos a información pura atada a identidad. Esta clase explora cómo revertir ese proceso: criptografía simétrica y asimétrica, firmas digitales, eCash de Chaum y por qué falló, y el modelo UTXO como camino hacia efectivo digital soberano.",
+
+    // Cards (landing)
+    "mc3.card.virtualization.title": "Virtualización y Privacidad",
+    "mc3.card.virtualization.desc": "El proceso de virtualización del dinero. Pérdida de privacidad y exclusión financiera. El objetivo: desvirtualizar.",
+    "mc3.card.cryptography.title": "Criptografía: Simétrica y Asimétrica",
+    "mc3.card.cryptography.desc": "Cifrado César, clave compartida, el problema del canal seguro. Criptografía asimétrica y firmas digitales. Demos interactivas.",
+    "mc3.card.ecash.title": "eCash y el Problema del Doble Gasto",
+    "mc3.card.ecash.desc": "David Chaum, firmas ciegas, DigiCash. Por qué eCash falló. e-Gold y el punto único de fallo.",
+    "mc3.card.utxo.title": "Modelo UTXO",
+    "mc3.card.utxo.desc": "Billetes digitales vs cuentas. El modelo UTXO de Bitcoin. Privacidad y verificabilidad sin terceros.",
+    "mc3.card.resources.title": "Recursos y Cierre",
+    "mc3.card.resources.desc": "Lecturas sobre criptografía, cypherpunks y los orígenes del efectivo digital.",
 
     // Tabs
     "mc3.tab.virtualization": "Virtualización",
@@ -94,6 +107,7 @@ export const recap3Translations = {
     // Quiz tab 2
     "mc3.quiz2.q": "¿Cuál es la diferencia fundamental entre criptografía simétrica y asimétrica?",
     "mc3.quiz2.a": "La criptografía simétrica usa la misma clave para cifrar y descifrar (requiere canal seguro previo). La asimétrica usa dos claves diferentes: una pública para cifrar y una privada para descifrar (no requiere canal seguro).",
+    "mc3.quiz2.opt_b": "La simétrica usa una clave compartida (requiere canal seguro). La asimétrica usa clave pública y privada (no requiere canal seguro).",
 
     // FlashCards tab 2
     "mc3.fc.symmetric.front": "¿Qué es la Criptografía Simétrica?",
@@ -209,6 +223,19 @@ export const recap3Translations = {
     "mc3.lecture": "Plan B Program — Lecture 3",
     "mc3.speaker": "Speaker: Giacomo Zucco",
     "mc3.location": "CUBO+, El Salvador",
+    "mc3.summary": "Money progressively virtualized: from physical objects to pure information tied to identity. This class explores how to reverse that process: symmetric and asymmetric cryptography, digital signatures, Chaum's eCash and why it failed, and the UTXO model as a path to sovereign digital cash.",
+
+    // Cards (landing)
+    "mc3.card.virtualization.title": "Virtualization and Privacy",
+    "mc3.card.virtualization.desc": "The money virtualization process. Loss of privacy and financial exclusion. The goal: de-virtualize.",
+    "mc3.card.cryptography.title": "Cryptography: Symmetric and Asymmetric",
+    "mc3.card.cryptography.desc": "Caesar cipher, shared key, the secure channel problem. Asymmetric cryptography and digital signatures. Interactive demos.",
+    "mc3.card.ecash.title": "eCash and the Double-Spend Problem",
+    "mc3.card.ecash.desc": "David Chaum, blind signatures, DigiCash. Why eCash failed. e-Gold and the single point of failure.",
+    "mc3.card.utxo.title": "UTXO Model",
+    "mc3.card.utxo.desc": "Digital bills vs accounts. Bitcoin's UTXO model. Privacy and verifiability without third parties.",
+    "mc3.card.resources.title": "Resources and Closing",
+    "mc3.card.resources.desc": "Readings on cryptography, cypherpunks, and the origins of digital cash.",
 
     // Tabs
     "mc3.tab.virtualization": "Virtualization",
@@ -291,6 +318,7 @@ export const recap3Translations = {
     // Quiz tab 2
     "mc3.quiz2.q": "What is the fundamental difference between symmetric and asymmetric cryptography?",
     "mc3.quiz2.a": "Symmetric cryptography uses the same key for encryption and decryption (requires a prior secure channel). Asymmetric uses two different keys: a public one to encrypt and a private one to decrypt (no secure channel needed).",
+    "mc3.quiz2.opt_b": "Symmetric uses one shared key (requires secure channel). Asymmetric uses public and private keys (no secure channel needed).",
 
     // FlashCards tab 2
     "mc3.fc.symmetric.front": "What is Symmetric Cryptography?",

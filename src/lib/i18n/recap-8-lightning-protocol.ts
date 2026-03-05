@@ -13,6 +13,21 @@ export const recap8Translations = {
     "mc8.speaker": "Ponente invitado",
     "mc8.location": "Clases Magistrales",
 
+    "mc8.summary": "Bitcoin onchain escala a ~7 TPS. Lightning Network es la segunda capa que permite pagos instantáneos y de bajo costo. Un canal es una cuenta multifirma 2-de-2: los fondos solo salen con acuerdo de ambos. El enrutamiento usa HTLCs (Hash Time Locked Contracts) para pagos atómicos multihop. Onion routing protege la privacidad: cada nodo solo ve su capa. La liquidez es el mayor reto UX: submarine swaps (Loop) y splicing ayudan. Tecnologías emergentes: ARC, Taproot Assets, L402 para pagos API.",
+
+    "mc8.card.scalability.title": "Problema de Escalabilidad",
+    "mc8.card.scalability.desc": "~7 TPS onchain. Lightning como capa 2. Conocimiento local vs. global.",
+    "mc8.card.channels.title": "Canales de Pago",
+    "mc8.card.channels.desc": "2-de-2 multisig, apertura, estados, prevención de fraude.",
+    "mc8.card.routing.title": "HTLCs y Enrutamiento",
+    "mc8.card.routing.desc": "Enrutamiento multihop. Hash Time Locked Contracts. Atomicidad.",
+    "mc8.card.liquidity.title": "Liquidez y Onion Routing",
+    "mc8.card.liquidity.desc": "Inbound vs outbound. Gossip. Submarine swaps. Privacidad en capas.",
+    "mc8.card.advanced.title": "ARC, Taproot Assets, L402",
+    "mc8.card.advanced.desc": "UTXO compartido, stablecoins en Lightning, pagos API.",
+    "mc8.card.resources.title": "Recursos",
+    "mc8.card.resources.desc": "Documentación y lecturas recomendadas.",
+
     // Tabs
     "mc8.tab.scalability": "Escalabilidad",
     "mc8.tab.channels": "Canales de Pago",
@@ -28,6 +43,10 @@ export const recap8Translations = {
     "mc8.layers.title": "Lightning como Segunda Capa",
     "mc8.layers.desc": "Bitcoin escala en capas, como Internet. La segunda capa crea conocimiento local: cuando compras una copa de vino, solo un puñado de personas necesita saberlo.",
     "mc8.layers.scale": "Cuantos más nodos, más canales y más liquidez, mejor funciona Lightning. Es lo contrario a onchain: más uso = más rápido y barato.",
+    "mc8.layers.2026": "2026: la capacidad de Lightning muestra estabilidad estructural; está desacoplada de los ciclos de precio de Bitcoin.",
+
+    "mc8.fc.layers.front": "¿L1 vs L2 en Bitcoin?",
+    "mc8.fc.layers.back": "L1 (onchain): todos verifican todo. L2 (Lightning): conocimiento local, solo los participantes del canal. Más uso L2 = más rápido y barato.",
 
     // Quiz tab 1
     "mc8.quiz1.q": "¿Por qué Lightning escala mejor con más usuarios que Bitcoin onchain?",
@@ -73,6 +92,15 @@ export const recap8Translations = {
     "mc8.submarine.title": "Submarine Swaps (Loop In/Out)",
     "mc8.submarine.desc": "Envío Lightning a Loop → mueve fondos y restaura liquidez de entrada. Loop te devuelve sats onchain a tu dirección. Operación atómica con HTLCs.",
 
+    "mc8.splicing.title": "Splicing",
+    "mc8.splicing.desc": "Cambia la capacidad total del canal añadiendo o quitando fondos onchain. Complejo: cambia el ID del canal y requiere actualizaciones de gossip.",
+    "mc8.fc.splicing.front": "¿Qué es splicing?",
+    "mc8.fc.splicing.back": "Modificar la capacidad de un canal (añadir o quitar fondos) con una nueva transacción onchain. Cambia el ID del canal.",
+
+    // Quiz liquidity
+    "mc8.quiz5.q": "¿Qué problema resuelve un submarine swap (Loop)?",
+    "mc8.quiz5.a": "Restaurar liquidez de entrada: envías sats por Lightning para mover fondos al otro lado del canal; Loop te devuelve sats onchain. Restaura capacidad de recibir sin cerrar el canal.",
+
     // FlashCards tab 3
     "mc8.fc.htlc.front": "¿Qué es un HTLC?",
     "mc8.fc.htlc.back": "Hash Time Locked Contract. Permite reclamar fondos con la pre-imagen del hash, o recuperarlos tras el time lock. Base del enrutamiento atómico en Lightning.",
@@ -99,6 +127,7 @@ export const recap8Translations = {
     "mc8.taproot.desc": "Acuñar activos en la blockchain de Bitcoin que se usan en canales Lightning. Caso principal: stablecoins en Lightning.",
     "mc8.taproot.gresham": "Ley de Gresham: el dinero malo expulsa al bueno. Alicia paga dólares y guarda Bitcoin. La stablecoin permite gastar la unidad de menor valor.",
     "mc8.taproot.unit": "Bob necesita unidad de cuenta estable (gastos a corto plazo). La stablecoin satisface a ambos y habilita Lightning como medio de intercambio.",
+    "mc8.taproot.v07": "Taproot Assets v0.7 (2025): direcciones estáticas reutilizables, auditoría de suministro para stablecoins, capa de activos 'set-and-forget'. BOLT12: facturas y ofertas estáticas.",
 
     "mc8.l402.title": "L402s (Autenticación y Pago para APIs)",
     "mc8.l402.desc": "Token al portador que prueba que has pagado por acceso. Combina macaroon (auth atenuable) y pre-imagen de pago Lightning. Ideal para agentes de IA con presupuesto limitado.",
@@ -138,6 +167,21 @@ export const recap8Translations = {
     "mc8.speaker": "Guest speaker",
     "mc8.location": "Masterclasses",
 
+    "mc8.summary": "Bitcoin onchain scales to ~7 TPS. Lightning Network is the second layer enabling instant, low-cost payments. A channel is a 2-of-2 multisig account: funds only leave with mutual agreement. Routing uses HTLCs (Hash Time Locked Contracts) for atomic multihop payments. Onion routing protects privacy: each node only sees its layer. Liquidity is the biggest UX challenge: submarine swaps (Loop) and splicing help. Emerging tech: ARC, Taproot Assets, L402 for API payments.",
+
+    "mc8.card.scalability.title": "Scalability Problem",
+    "mc8.card.scalability.desc": "~7 TPS onchain. Lightning as layer 2. Local vs global knowledge.",
+    "mc8.card.channels.title": "Payment Channels",
+    "mc8.card.channels.desc": "2-of-2 multisig, opening, states, fraud prevention.",
+    "mc8.card.routing.title": "HTLCs and Routing",
+    "mc8.card.routing.desc": "Multihop routing. Hash Time Locked Contracts. Atomicity.",
+    "mc8.card.liquidity.title": "Liquidity and Onion Routing",
+    "mc8.card.liquidity.desc": "Inbound vs outbound. Gossip. Submarine swaps. Privacy in layers.",
+    "mc8.card.advanced.title": "ARC, Taproot Assets, L402",
+    "mc8.card.advanced.desc": "Shared UTXO, stablecoins on Lightning, API payments.",
+    "mc8.card.resources.title": "Resources",
+    "mc8.card.resources.desc": "Documentation and recommended readings.",
+
     // Tabs
     "mc8.tab.scalability": "Scalability",
     "mc8.tab.channels": "Payment Channels",
@@ -153,6 +197,10 @@ export const recap8Translations = {
     "mc8.layers.title": "Lightning as Second Layer",
     "mc8.layers.desc": "Bitcoin scales in layers, like the internet. The second layer creates local knowledge: when you buy a glass of wine, only a handful of people need to know.",
     "mc8.layers.scale": "More nodes, channels, and liquidity = better Lightning. Opposite of onchain: more usage = faster and cheaper.",
+    "mc8.layers.2026": "2026: Lightning capacity shows structural stability; decoupled from Bitcoin price cycles.",
+
+    "mc8.fc.layers.front": "L1 vs L2 in Bitcoin?",
+    "mc8.fc.layers.back": "L1 (onchain): everyone verifies everything. L2 (Lightning): local knowledge, only channel participants. More L2 usage = faster and cheaper.",
 
     // Quiz tab 1
     "mc8.quiz1.q": "Why does Lightning scale better with more users than Bitcoin onchain?",
@@ -198,6 +246,15 @@ export const recap8Translations = {
     "mc8.submarine.title": "Submarine Swaps (Loop In/Out)",
     "mc8.submarine.desc": "Lightning send to Loop → moves funds and restores inbound liquidity. Loop returns sats onchain to your address. Atomic operation with HTLCs.",
 
+    "mc8.splicing.title": "Splicing",
+    "mc8.splicing.desc": "Change total channel capacity by adding or removing funds onchain. Complex: changes channel ID and requires gossip updates.",
+    "mc8.fc.splicing.front": "What is splicing?",
+    "mc8.fc.splicing.back": "Modify channel capacity (add or remove funds) with a new onchain transaction. Changes the channel ID.",
+
+    // Quiz liquidity
+    "mc8.quiz5.q": "What problem does a submarine swap (Loop) solve?",
+    "mc8.quiz5.a": "Restore inbound liquidity: send sats via Lightning to move funds to the other side of the channel; Loop returns sats onchain. Restores receive capacity without closing the channel.",
+
     // FlashCards tab 3
     "mc8.fc.htlc.front": "What is an HTLC?",
     "mc8.fc.htlc.back": "Hash Time Locked Contract. Allows claiming funds with the hash's preimage, or recovering them after the time lock. Foundation of atomic routing in Lightning.",
@@ -224,6 +281,7 @@ export const recap8Translations = {
     "mc8.taproot.desc": "Mint assets on the Bitcoin blockchain for use in Lightning channels. Main case: stablecoins on Lightning.",
     "mc8.taproot.gresham": "Gresham's Law: bad money drives out good. Alice pays dollars and hoards Bitcoin. Stablecoin lets her spend the lower-value unit.",
     "mc8.taproot.unit": "Bob needs a stable unit of account (short-term expenses). The stablecoin satisfies both and enables Lightning as medium of exchange.",
+    "mc8.taproot.v07": "Taproot Assets v0.7 (2025): static reusable addresses, supply auditing for stablecoins, 'set-and-forget' asset layer. BOLT12: static invoices and offers.",
 
     "mc8.l402.title": "L402s (Authentication and Payment for APIs)",
     "mc8.l402.desc": "Bearer token proving you paid for access. Combines macaroon (attenuatable auth) and Lightning payment preimage. Ideal for AI agents with limited budget.",

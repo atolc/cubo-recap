@@ -13,6 +13,23 @@ export const recap5Translations = {
     "mc5.speaker": "Ponente: Knut Svanholm (Swanomon)",
     "mc5.location": "CUBO+, El Salvador",
 
+    "mc5.summary": "La economía no funciona como la física: los seres humanos actúan por libre albedrío, no por leyes predecibles. La praxeología aborda esta realidad a partir de axiomas irrefutables — como las matemáticas — y deduce leyes sobre la acción humana sin necesidad de experimentos empíricos. La preferencia temporal es universal: todos preferimos obtener algo ahora que después, lo cual explica el interés y la estructura del ahorro. Robinson Crusoe y su red de pesca ilustran cómo el capital es tiempo almacenado: posponer consumo para invertir en herramientas multiplica la productividad futura. El dinero resuelve la doble coincidencia de necesidades y permite el cálculo económico; Bitcoin lo lleva a su forma más pura: información que coordina valor. La civilización surge del intercambio voluntario; la coerción — impuestos, inflación — degrada la cooperación. Una sociedad con menor preferencia temporal construye más, ahorra más y prospera.",
+
+    "mc5.card.praxeology.title": "Praxeología: Los fundamentos",
+    "mc5.card.praxeology.desc": "Ciencia a priori de la acción humana. Axiomas irrefutables, economía vs. método empírico, jerarquía de valores ordinal.",
+    "mc5.card.time-preference.title": "Preferencia Temporal",
+    "mc5.card.time-preference.desc": "Ley universal: todos preferimos ahora que después. Tiempo como recurso definitivo. Alta vs. baja preferencia. Experimento del malvavisco.",
+    "mc5.card.crusoe-capital.title": "Crusoe y el Capital",
+    "mc5.card.crusoe-capital.desc": "La red de pesca como base de la civilización. Ahorro = capital. Componentes del tiempo en la acción.",
+    "mc5.card.money.title": "Dinero y Acción Humana",
+    "mc5.card.money.desc": "Doble coincidencia de necesidades. Propiedades del buen dinero. Precios señalan, no miden. Por qué el socialismo falla.",
+    "mc5.card.taxes.title": "Impuestos y Preferencia Temporal",
+    "mc5.card.taxes.desc": "El granjero de manzanos: cómo los impuestos destruyen el crecimiento exponencial. Simulador interactivo de impuestos vs. capital.",
+    "mc5.card.civilization.title": "Mercados Libres vs. Coerción",
+    "mc5.card.civilization.desc": "Competencia biológica vs. cataláctica. Civilización = intercambio voluntario. Bitcoin como dinero-información.",
+    "mc5.card.resources.title": "Recursos y Lecturas",
+    "mc5.card.resources.desc": "Libros recomendados sobre praxeología, preferencia temporal y economía austriaca.",
+
     // Tabs
     "mc5.tab.praxeology": "Praxeología",
     "mc5.tab.preference": "Preferencia Temporal",
@@ -231,6 +248,23 @@ export const recap5Translations = {
     "mc5.lecture": "Plan B Program — Lecture 5",
     "mc5.speaker": "Speaker: Knut Svanholm (Swanomon)",
     "mc5.location": "CUBO+, El Salvador",
+
+    "mc5.summary": "Economics doesn't work like physics: humans act from free will, not predictable laws. Praxeology addresses this reality from irrefutable axioms — like mathematics — and deduces laws about human action without empirical experiments. Time preference is universal: we all prefer getting something now rather than later, which explains interest and the structure of savings. Robinson Crusoe and his fishing net illustrate how capital is stored time: postponing consumption to invest in tools multiplies future productivity. Money solves the double coincidence of wants and enables economic calculation; Bitcoin takes it to its purest form: information that coordinates value. Civilization emerges from voluntary exchange; coercion — taxes, inflation — degrades cooperation. A society with lower time preference builds more, saves more, and prospers.",
+
+    "mc5.card.praxeology.title": "Praxeology: The Foundations",
+    "mc5.card.praxeology.desc": "A priori science of human action. Irrefutable axioms, economics vs. empirical method, ordinal value hierarchy.",
+    "mc5.card.time-preference.title": "Time Preference",
+    "mc5.card.time-preference.desc": "Universal law: we all prefer now over later. Time as the ultimate resource. High vs. low preference. Marshmallow experiment.",
+    "mc5.card.crusoe-capital.title": "Crusoe & Capital",
+    "mc5.card.crusoe-capital.desc": "The fishing net as foundation of civilization. Savings = capital. Time components of action.",
+    "mc5.card.money.title": "Money & Human Action",
+    "mc5.card.money.desc": "Double coincidence of wants. Properties of good money. Prices signal, they don't measure. Why socialism fails.",
+    "mc5.card.taxes.title": "Taxes & Time Preference",
+    "mc5.card.taxes.desc": "The apple farmer: how taxes destroy exponential growth. Interactive simulator of taxes vs. capital.",
+    "mc5.card.civilization.title": "Free Markets vs. Coercion",
+    "mc5.card.civilization.desc": "Biological vs. catallactic competition. Civilization = voluntary exchange. Bitcoin as money-information.",
+    "mc5.card.resources.title": "Resources & Readings",
+    "mc5.card.resources.desc": "Recommended books on praxeology, time preference, and Austrian economics.",
 
     // Tabs
     "mc5.tab.praxeology": "Praxeology",
