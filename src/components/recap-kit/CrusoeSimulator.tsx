@@ -1,5 +1,7 @@
 "use client";
 
+import { Button } from "ues-ui";
+
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
@@ -192,7 +194,7 @@ export default function CrusoeSimulator({
             Tecnologia maxima alcanzada!
           </div>
         ) : (
-          <button
+          <Button type="button"
             onClick={upgrade}
             disabled={!canUpgrade}
             className={cn(
@@ -205,7 +207,7 @@ export default function CrusoeSimulator({
             <TrendingUp className="h-4 w-4" />
             Invertir en {TECH[state.techLevel + 1]?.name} (Costo:{" "}
             {TECH[state.techLevel + 1]?.cost} peces)
-          </button>
+          </Button>
         )}
       </div>
 

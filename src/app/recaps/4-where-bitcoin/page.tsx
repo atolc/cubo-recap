@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { RotateCcw, Clock } from "lucide-react";
 import Link from "next/link";
 import { useI18n } from "@/lib/i18n";
-import { Separator } from "@/components/ui/separator";
+import { Button, Separator } from "ues-ui";
 import RecapLanding, { type RecapSection } from "@/components/recap-kit/RecapLanding";
 import { getRecapProgress, resetProgress } from "@/lib/gamification";
 import { Clock as ClockIcon, Pickaxe, Scale, Zap, TrendingUp, BookOpen } from "lucide-react";
@@ -54,9 +54,10 @@ export default function WhereBitcoinLandingPage() {
       <Separator className="opacity-50" />
       <div className="flex items-center justify-between pb-8">
         <Link href="/" className="text-xs text-muted-foreground hover:text-foreground transition-colors">← {t("recap.back")}</Link>
-        <button onClick={handleReset} className="inline-flex items-center gap-1.5 rounded-lg border border-border/50 bg-secondary/30 px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive hover:border-destructive/30">
-          <RotateCcw className="h-3 w-3" />{t("recap.reset")}
-        </button>
+        <Button variant="outline" size="sm" onClick={handleReset}>
+          <RotateCcw className="h-3 w-3" />
+          {t("recap.reset")}
+        </Button>
       </div>
     </div>
   );

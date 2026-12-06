@@ -1,5 +1,7 @@
 "use client";
 
+import { Button } from "ues-ui";
+
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronRight, File, Folder, FolderOpen } from "lucide-react";
@@ -43,8 +45,10 @@ function FileRow({
         )}
         style={{ paddingLeft: `${12 + depth * 16}px` }}
       >
-        <button
+        <Button
           type="button"
+          variant="ghost"
+          size="icon-xs"
           onClick={() => hasChildren && setExpanded(!expanded)}
           className="shrink-0 w-4 h-4 flex items-center justify-center"
         >
@@ -58,7 +62,7 @@ function FileRow({
           ) : (
             <span className="w-4" />
           )}
-        </button>
+        </Button>
         {hasChildren ? (
           expanded ? (
             <FolderOpen className="h-3.5 w-3.5 text-amber-500 shrink-0" />
@@ -68,10 +72,11 @@ function FileRow({
         ) : (
           <File className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
         )}
-        <button
+        <Button
           type="button"
+          variant="ghost"
           onClick={() => onSelect(entry)}
-          className="flex-1 text-left min-w-0"
+          className="h-auto flex-1 justify-start px-1 py-0 text-left min-w-0"
         >
           <span
             className={cn(
@@ -81,7 +86,7 @@ function FileRow({
           >
             {entry.label}
           </span>
-        </button>
+        </Button>
       </div>
       <AnimatePresence initial={false}>
         {hasChildren && expanded && (

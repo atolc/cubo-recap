@@ -1,5 +1,7 @@
 "use client";
 
+import { Button } from "ues-ui";
+
 import { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -125,21 +127,21 @@ export default function ContributionFlow({
       </AnimatePresence>
 
       <div className="flex items-center justify-between gap-3">
-        <button
+        <Button type="button"
           onClick={handleReset}
           className="inline-flex items-center gap-1.5 rounded-lg border border-border/50 bg-secondary/30 px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-secondary/50"
         >
           <RotateCcw className="h-3 w-3" />
           {labels.reset}
-        </button>
+        </Button>
         {step < 4 && (
-          <button
+          <Button type="button"
             onClick={handleNext}
             className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition-colors hover:opacity-90"
           >
             {labels.nextStep}
             <ChevronRight className="h-3.5 w-3.5" />
-          </button>
+          </Button>
         )}
       </div>
     </div>

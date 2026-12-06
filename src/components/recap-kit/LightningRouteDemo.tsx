@@ -1,5 +1,7 @@
 "use client";
 
+import { Button } from "ues-ui";
+
 import { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Zap, RotateCcw, Eye, EyeOff } from "lucide-react";
@@ -256,21 +258,21 @@ export default function LightningRouteDemo({
       {/* Controls */}
       <div className="flex gap-3">
         {step < 5 && (
-          <button
+          <Button type="button"
             onClick={handleNext}
             className="rounded-lg bg-amber-500 px-4 py-2 text-xs font-semibold text-black transition-all hover:opacity-90"
           >
             {labels.nextStep}
-          </button>
+          </Button>
         )}
         {step > 0 && (
-          <button
+          <Button type="button"
             onClick={handleReset}
             className="inline-flex items-center gap-1.5 rounded-lg border border-border/50 bg-secondary/30 px-3 py-2 text-xs text-muted-foreground transition-colors hover:text-foreground"
           >
             <RotateCcw className="h-3 w-3" />
             {labels.reset}
-          </button>
+          </Button>
         )}
       </div>
     </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "ues-ui";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Handshake, Swords } from "lucide-react";
@@ -132,12 +133,7 @@ export default function CivilizationPage() {
 
         <CheckpointNode label={t("recap.completed")} completed={completed} active />
         {!completed && (
-          <button
-            onClick={handleComplete}
-            className="w-full rounded-lg bg-primary py-3 text-xs font-semibold text-primary-foreground transition-all hover:opacity-90"
-          >
-            {t("recap.complete")}
-          </button>
+          <Button type="button" onClick={handleComplete} className="w-full" size="lg">{t("recap.complete")}</Button>
         )}
       </motion.div>
 

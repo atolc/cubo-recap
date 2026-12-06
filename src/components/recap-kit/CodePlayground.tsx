@@ -1,5 +1,7 @@
 "use client";
 
+import { Button } from "ues-ui";
+
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
@@ -105,7 +107,7 @@ export default function CodePlayground({
       {/* Actions */}
       <div className="flex items-center gap-3 border-t border-border/50 px-4 py-3">
         {!submitted ? (
-          <button
+          <Button type="button"
             onClick={handleSubmit}
             disabled={!allSelected}
             className={cn(
@@ -116,7 +118,7 @@ export default function CodePlayground({
             )}
           >
             Verificar
-          </button>
+          </Button>
         ) : (
           <>
             <AnimatePresence>
@@ -140,12 +142,12 @@ export default function CodePlayground({
                 </motion.div>
               )}
             </AnimatePresence>
-            <button
+            <Button type="button"
               onClick={handleReset}
               className="ml-auto rounded-lg px-4 py-1.5 text-xs font-medium bg-secondary text-secondary-foreground hover:opacity-90 transition-all"
             >
               Reintentar
-            </button>
+            </Button>
           </>
         )}
       </div>
@@ -171,7 +173,7 @@ function InlineSlot({
 
   return (
     <span className="relative inline-block mx-1">
-      <button
+      <Button type="button"
         onClick={() => !submitted && setOpen(!open)}
         className={cn(
           "inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-xs font-medium transition-all",
@@ -181,7 +183,7 @@ function InlineSlot({
         )}
       >
         {selectedIndex !== null ? slot.options[selectedIndex] : "???"}
-      </button>
+      </Button>
 
       <AnimatePresence>
         {open && !submitted && (
@@ -193,7 +195,7 @@ function InlineSlot({
             className="absolute left-0 top-full z-50 mt-1 min-w-[120px] overflow-hidden rounded-lg border border-border bg-popover shadow-xl"
           >
             {slot.options.map((opt, idx) => (
-              <button
+              <Button type="button"
                 key={idx}
                 onClick={() => {
                   onSelect(idx);
@@ -205,7 +207,7 @@ function InlineSlot({
                 )}
               >
                 {opt}
-              </button>
+              </Button>
             ))}
           </motion.div>
         )}

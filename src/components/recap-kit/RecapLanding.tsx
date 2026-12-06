@@ -1,16 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { ArrowLeft, BookOpen } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
+import {
+  Badge,
+  Button,
+  PageHeader,
+  Reveal,
+  SectionHeading,
+  Separator,
+  Stagger,
+} from "ues-ui";
 import { useI18n } from "@/lib/i18n";
 import ProgressCheckpoint from "@/components/recap-kit/ProgressCheckpoint";
 import RecapSummary from "@/components/recap-kit/RecapSummary";
 import TableOfContents, { type TOCItem } from "@/components/recap-kit/TableOfContents";
 import SectionCard, { type SectionStatus } from "@/components/recap-kit/SectionCard";
-import { cn } from "@/lib/utils";
 
 export interface RecapSection {
   id: string;
@@ -20,7 +25,6 @@ export interface RecapSection {
   tags: string[];
   hasInteractive?: boolean;
   icon?: React.ComponentType<{ className?: string }>;
-  /** Short label for progress bar (optional) */
   progressLabel?: string;
 }
 
@@ -35,7 +39,6 @@ interface RecapLandingProps {
   sections: RecapSection[];
   completedSections: string[];
   progressLabel?: string;
-  /** Optional icon for header (default: BookOpen) */
   headerIcon?: React.ComponentType<{ className?: string }>;
 }
 
@@ -63,86 +66,75 @@ export default function RecapLanding({
 
   const getSectionStatus = (sectionId: string): SectionStatus => {
     if (completedSections.includes(sectionId)) return "completed";
-    const firstIncompleteIdx = sections.findIndex((s) => !completedSections.includes(s.id));
+    const firstIncompleteIdx = sections.findIndex(
+      (s) => !completedSections.includes(s.id)
+    );
     const thisIdx = sections.findIndex((s) => s.id === sectionId);
-    if (firstIncompleteIdx >= 0 && thisIdx === firstIncompleteIdx) return "in_progress";
+    if (firstIncompleteIdx >= 0 && thisIdx === firstIncompleteIdx)
+      return "in_progress";
     return "not_started";
   };
 
-  const progressSections = sections.map((s) => ({ id: s.id, label: s.progressLabel ?? s.title }));
+  const progressSections = sections.map((s) => ({
+    id: s.id,
+    label: s.progressLabel ?? s.title,
+  }));
+
+  const Icon = HeaderIcon ?? BookOpen;
 
   return (
     <div className="space-y-12">
-      {/* Header */}
-      <div>
-        <Link
-          href="/"
-          className="mb-6 inline-flex items-center gap-2 text-xs text-muted-foreground hover:text-foreground transition-colors"
-        >
+      <Button variant="link" size="sm" asChild className="h-auto p-0 text-xs">
+        <Link href="/">
           <ArrowLeft className="h-3 w-3" />
           {t("recap.back")}
         </Link>
+      </Button>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <div className="flex items-center gap-2 mb-3">
-            {HeaderIcon ? <HeaderIcon className="h-4 w-4 text-primary" /> : <BookOpen className="h-4 w-4 text-primary" />}
-            <span className="text-xs font-medium text-muted-foreground">
+      <Reveal variant="up">
+        <PageHeader
+          eyebrow={
+            <span className="inline-flex items-center gap-2">
+              <Icon className="h-4 w-4 text-primary" />
               {date} · {lecture}
             </span>
-          </div>
-          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-            {title}
-          </h1>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            {subtitle}
-          </p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {badges.map((b) => (
-              <Badge key={b} variant="outline" className="text-xs">
-                {b}
-              </Badge>
-            ))}
-          </div>
-        </motion.div>
-      </div>
+          }
+          title={title}
+          description={subtitle}
+        />
+        <div className="mt-3 flex flex-wrap gap-2">
+          {badges.map((b) => (
+            <Badge key={b} variant="outline">
+              {b}
+            </Badge>
+          ))}
+        </div>
+      </Reveal>
 
-      {/* Progress */}
       <ProgressCheckpoint
         sections={progressSections}
         completedSections={completedSections}
         progressLabel={progressLabel ?? t("progress.label")}
       />
 
-      <Separator className="opacity-50" />
+      <Separator />
 
-      {/* Summary */}
       <div>
-        <h2 className="mb-3 text-base font-semibold tracking-tight text-foreground">
-          {t("recap.summary.title")}
-        </h2>
+        <SectionHeading title={t("recap.summary.title")} className="mb-3" />
         <RecapSummary content={summary} />
       </div>
 
-      {/* Table of Contents */}
-      <div>
-        <TableOfContents
-          title={t("recap.toc.title")}
-          items={tocItems}
-        />
-      </div>
+      <TableOfContents title={t("recap.toc.title")} items={tocItems} />
 
-      <Separator className="opacity-50" />
+      <Separator />
 
-      {/* Cards Grid */}
       <div>
-        <h2 className="mb-6 text-base font-semibold tracking-tight text-foreground">
-          {t("recap.sections")}
-        </h2>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <SectionHeading title={t("recap.sections")} className="mb-6" />
+        <Stagger
+          variant="up"
+          step={0.05}
+          className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+        >
           {sections.map((section, index) => (
             <SectionCard
               key={section.id}
@@ -156,7 +148,7 @@ export default function RecapLanding({
               href={`/recaps/${slug}/${section.slug}`}
             />
           ))}
-        </div>
+        </Stagger>
       </div>
     </div>
   );

@@ -4,6 +4,15 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { CheckCircle2, XCircle, HelpCircle, Lock } from "lucide-react";
+import {
+  Alert,
+  AlertDescription,
+  Button,
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+} from "ues-ui";
 import VictoryConfetti from "./VictoryConfetti";
 
 interface QuizOption {
@@ -62,19 +71,15 @@ export default function MiniQuiz({
   return (
     <>
       <VictoryConfetti trigger={showConfetti} />
-      <motion.div
-        className={cn(
-          "relative overflow-hidden rounded-xl border bg-card/50",
-          !answered && "border-border/50",
-          isCorrect && "border-success/30",
-          answered && !isCorrect && "border-destructive/30",
-          shakeWrong && "animate-shake",
-          className
-        )}
-        layout
-      >
-        {/* Header */}
-        <div className="flex items-center gap-2 border-b border-border/50 px-5 py-3">
+      <motion.div layout className={cn("relative overflow-hidden", className)}>
+        <Card
+          className={cn(
+            shakeWrong && "animate-shake",
+            isCorrect && "border-success/30",
+            answered && !isCorrect && "border-destructive/30"
+          )}
+        >
+        <CardHeader className="flex flex-row items-center gap-2 border-b py-3">
           <HelpCircle className="h-4 w-4 text-primary" />
           <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             Quiz
@@ -85,17 +90,16 @@ export default function MiniQuiz({
               <span>Responde para continuar</span>
             </div>
           )}
-        </div>
+        </CardHeader>
 
-        {/* Question */}
-        <div className="px-5 pt-4 pb-2">
+        <CardContent className="space-y-4 pt-4">
+        <div>
           <p className="text-sm font-medium leading-relaxed text-foreground">
             {question}
           </p>
         </div>
 
-        {/* Options */}
-        <div className="space-y-2 px-5 pb-4">
+        <div className="space-y-2">
           {options.map((opt) => {
             const isThis = selected === opt.value;
             const thisCorrect = answered && opt.value === correctValue;
@@ -142,7 +146,6 @@ export default function MiniQuiz({
           })}
         </div>
 
-        {/* Explanation */}
         <AnimatePresence>
           {answered && explanation && (
             <motion.div
@@ -150,39 +153,31 @@ export default function MiniQuiz({
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.3 }}
-              className="border-t border-border/50"
             >
-              <div className="px-5 py-3">
-                <p className="text-xs leading-relaxed text-muted-foreground">
+              <Alert variant={isCorrect ? "success" : "default"}>
+                <AlertDescription className="text-xs">
                   {explanation}
-                </p>
-              </div>
+                </AlertDescription>
+              </Alert>
             </motion.div>
           )}
         </AnimatePresence>
+        </CardContent>
 
-        {/* Actions */}
-        <div className="flex items-center gap-3 border-t border-border/50 px-5 py-3">
+        <CardFooter className="gap-3 border-t">
           {!answered ? (
-            <button
+            <Button
+              type="button"
+              size="sm"
               onClick={handleSubmit}
               disabled={!selected}
-              className={cn(
-                "rounded-lg px-4 py-1.5 text-xs font-medium transition-all",
-                selected
-                  ? "bg-primary text-primary-foreground hover:opacity-90"
-                  : "bg-muted text-muted-foreground cursor-not-allowed"
-              )}
             >
               Comprobar
-            </button>
+            </Button>
           ) : !isCorrect ? (
-            <button
-              onClick={handleRetry}
-              className="rounded-lg bg-secondary px-4 py-1.5 text-xs font-medium text-secondary-foreground hover:opacity-90 transition-all"
-            >
+            <Button type="button" size="sm" variant="secondary" onClick={handleRetry}>
               Reintentar
-            </button>
+            </Button>
           ) : (
             <motion.span
               initial={{ opacity: 0 }}
@@ -192,7 +187,8 @@ export default function MiniQuiz({
               Excelente
             </motion.span>
           )}
-        </div>
+        </CardFooter>
+        </Card>
       </motion.div>
     </>
   );

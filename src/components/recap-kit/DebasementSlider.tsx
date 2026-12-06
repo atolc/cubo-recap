@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { Slider } from "ues-ui";
 import { cn } from "@/lib/utils";
 import { Landmark, Coins } from "lucide-react";
 
@@ -114,13 +115,13 @@ export default function DebasementSlider({ className }: DebasementSliderProps) {
               <label className="mb-2 block text-xs font-medium text-muted-foreground">
                 Linea temporal del Imperio (0 — 300 d.C.)
               </label>
-              <input
-                type="range"
+              <Slider
                 min={0}
                 max={300}
-                value={year}
-                onChange={(e) => setYear(Number(e.target.value))}
-                className="h-2 w-full cursor-pointer appearance-none rounded-full bg-secondary accent-primary"
+                step={1}
+                value={[year]}
+                onValueChange={(v) => setYear(v[0] ?? 0)}
+                className="w-full"
               />
               <div className="mt-1 flex justify-between text-[10px] text-muted-foreground/50">
                 <span>0 d.C.</span>

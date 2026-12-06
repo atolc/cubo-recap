@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Server, Smartphone, Building2, Users } from "lucide-react";
+import { Slider } from "ues-ui";
 import { cn } from "@/lib/utils";
 
 interface BathtubSliderProps {
@@ -83,13 +84,13 @@ export default function BathtubSlider({
             {labels.huge}
           </span>
         </div>
-        <input
-          type="range"
+        <Slider
           min={5}
           max={95}
-          value={blockSize}
-          onChange={(e) => setBlockSize(Number(e.target.value))}
-          className="w-full accent-amber-500"
+          step={1}
+          value={[blockSize]}
+          onValueChange={(v) => setBlockSize(v[0] ?? 50)}
+          className="w-full"
         />
       </div>
 

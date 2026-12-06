@@ -3,6 +3,7 @@
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import { TreePine, Scissors, TrendingUp, RotateCcw } from "lucide-react";
+import { Slider } from "ues-ui";
 import { cn } from "@/lib/utils";
 
 interface TaxGrowthDemoProps {
@@ -106,13 +107,13 @@ export default function TaxGrowthDemo({
           </span>
           <span className="text-[10px] font-semibold text-destructive">100%</span>
         </div>
-        <input
-          type="range"
+        <Slider
           min={0}
           max={100}
-          value={taxRate}
-          onChange={(e) => setTaxRate(Number(e.target.value))}
-          className="w-full accent-amber-500"
+          step={1}
+          value={[taxRate]}
+          onValueChange={(v) => setTaxRate(v[0] ?? 0)}
+          className="w-full"
         />
       </div>
 

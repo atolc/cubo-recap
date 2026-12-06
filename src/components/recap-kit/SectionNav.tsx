@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button } from "ues-ui";
 import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -30,32 +30,31 @@ export default function SectionNav({
         className
       )}
     >
-      <Link
-        href={`/recaps/${recapSlug}`}
-        className="inline-flex items-center gap-2 text-xs text-muted-foreground hover:text-foreground transition-colors"
-      >
-        <ArrowLeft className="h-3.5 w-3.5" />
-        {t("recap.back_to_recap")}: {recapTitle}
-      </Link>
+      <Button variant="link" size="sm" asChild className="h-auto p-0 text-xs">
+        <Link href={`/recaps/${recapSlug}`}>
+          <ArrowLeft className="h-3.5 w-3.5" />
+          {t("recap.back_to_recap")}: {recapTitle}
+        </Link>
+      </Button>
 
       <div className="flex items-center gap-2">
         {prevSection ? (
-          <Link href={prevSection.href}>
-            <Button variant="outline" size="sm" className="gap-1.5 text-xs">
+          <Button variant="outline" size="sm" asChild>
+            <Link href={prevSection.href}>
               <ChevronLeft className="h-3.5 w-3.5" />
               {t("recap.prev_section")}
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         ) : (
           <div />
         )}
         {nextSection ? (
-          <Link href={nextSection.href}>
-            <Button variant="default" size="sm" className="gap-1.5 text-xs">
+          <Button size="sm" asChild>
+            <Link href={nextSection.href}>
               {t("recap.next_section")}
               <ChevronRight className="h-3.5 w-3.5" />
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         ) : null}
       </div>
     </div>

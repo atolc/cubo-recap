@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Clock, Flame, Heart, TreePine, Zap } from "lucide-react";
+import { Card, CardContent, Slider } from "ues-ui";
 import { cn } from "@/lib/utils";
 
 interface TimePreferenceSliderProps {
@@ -65,12 +66,8 @@ export default function TimePreferenceSlider({
           : 10;
 
   return (
-    <div
-      className={cn(
-        "rounded-xl border border-border/50 bg-card/30 p-5 space-y-5",
-        className
-      )}
-    >
+    <Card className={cn("space-y-5", className)}>
+      <CardContent className="space-y-5 pt-5">
       <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
         {labels.title}
       </p>
@@ -94,13 +91,13 @@ export default function TimePreferenceSlider({
             <Flame className="h-3 w-3 text-destructive" />
           </div>
         </div>
-        <input
-          type="range"
+        <Slider
           min={5}
           max={95}
-          value={preference}
-          onChange={(e) => setPreference(Number(e.target.value))}
-          className="w-full accent-amber-500"
+          step={1}
+          value={[preference]}
+          onValueChange={(v) => setPreference(v[0] ?? 50)}
+          className="w-full"
         />
       </div>
 
@@ -228,6 +225,7 @@ export default function TimePreferenceSlider({
           </p>
         </motion.div>
       )}
-    </div>
+      </CardContent>
+    </Card>
   );
 }

@@ -1,5 +1,7 @@
 "use client";
 
+import { Button } from "ues-ui";
+
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import { Hash, FileText, ArrowDown } from "lucide-react";
@@ -77,7 +79,7 @@ export default function MerkleTreeDemo({
         </p>
         <div className="flex gap-2">
           {DOCS.map((doc, i) => (
-            <button
+            <Button type="button"
               key={doc}
               onClick={() =>
                 setSelectedDoc(selectedDoc === doc ? null : doc)
@@ -94,7 +96,7 @@ export default function MerkleTreeDemo({
               <span className="font-mono text-[9px] opacity-60">
                 {hashes.leaves[i].slice(0, 6)}…
               </span>
-            </button>
+            </Button>
           ))}
         </div>
       </div>

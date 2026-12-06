@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "ues-ui";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { useI18n } from "@/lib/i18n";
@@ -52,12 +53,7 @@ export default function UtxoPage() {
         <FlashCard front={t("mc3.fc.utxo.front")} back={t("mc3.fc.utxo.back")} />
         <CheckpointNode label={t("recap.completed")} completed={completed} active />
         {!completed && (
-          <button
-            onClick={handleComplete}
-            className="w-full rounded-lg bg-primary py-3 text-xs font-semibold text-primary-foreground transition-all hover:opacity-90"
-          >
-            {t("recap.complete")}
-          </button>
+          <Button type="button" onClick={handleComplete} className="w-full" size="lg">{t("recap.complete")}</Button>
         )}
       </motion.div>
       <SectionNav recapTitle={t("mc3.title")} recapSlug={SLUG} prevSection={prevSection} nextSection={nextSection} />

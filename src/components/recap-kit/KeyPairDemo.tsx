@@ -1,5 +1,7 @@
 "use client";
 
+import { Button } from "ues-ui";
+
 import { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Key, Lock, Unlock, Send, ShieldCheck, RotateCcw } from "lucide-react";
@@ -248,7 +250,7 @@ export default function KeyPairDemo({
         <>
           {/* Mode toggle */}
           <div className="flex gap-1 rounded-lg border border-border/50 bg-secondary/30 p-1 w-fit">
-            <button
+            <Button type="button"
               onClick={() => handleModeChange("encrypt")}
               className={cn(
                 "flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors",
@@ -259,8 +261,8 @@ export default function KeyPairDemo({
             >
               <Lock className="h-3 w-3" />
               {labels.modeEncrypt}
-            </button>
-            <button
+            </Button>
+            <Button type="button"
               onClick={() => handleModeChange("sign")}
               className={cn(
                 "flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors",
@@ -271,7 +273,7 @@ export default function KeyPairDemo({
             >
               <ShieldCheck className="h-3 w-3" />
               {labels.modeSign}
-            </button>
+            </Button>
           </div>
 
           {/* Steps */}
@@ -315,28 +317,28 @@ export default function KeyPairDemo({
           {/* Controls */}
           <div className="flex gap-3">
             {step < 3 ? (
-              <button
+              <Button type="button"
                 onClick={handleNext}
                 className="rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition-all hover:opacity-90"
               >
                 {labels.nextStep}
-              </button>
+              </Button>
             ) : step === 3 ? (
-              <button
+              <Button type="button"
                 onClick={handleNext}
                 className="rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition-all hover:opacity-90"
               >
                 {labels.nextStep}
-              </button>
+              </Button>
             ) : null}
             {step > 0 && (
-              <button
+              <Button type="button"
                 onClick={handleReset}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-border/50 bg-secondary/30 px-3 py-2 text-xs text-muted-foreground transition-colors hover:text-foreground"
               >
                 <RotateCcw className="h-3 w-3" />
                 {labels.reset}
-              </button>
+              </Button>
             )}
           </div>
 

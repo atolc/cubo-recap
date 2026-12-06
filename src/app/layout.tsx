@@ -34,7 +34,7 @@ export default function RootLayout({
         <ThemeProvider>
           <I18nProvider>
             <MainNav />
-            <main className="pt-14">{children}</main>
+            <main className="pt-[75px]">{children}</main>
           </I18nProvider>
         </ThemeProvider>
       </body>

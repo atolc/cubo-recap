@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Button, Slider } from "ues-ui";
 import { cn } from "@/lib/utils";
 import { Zap, RotateCcw } from "lucide-react";
 
@@ -114,13 +115,13 @@ export default function AcceleratorDemo({
           <span className="text-xs font-semibold text-foreground">{title}</span>
         </div>
         {phase === "done" && (
-          <button
+          <Button type="button"
             onClick={handleReset}
             className="flex items-center gap-1 text-[10px] text-muted-foreground hover:text-foreground transition-colors"
           >
             <RotateCcw className="h-3 w-3" />
             {reset}
-          </button>
+          </Button>
         )}
       </div>
 
@@ -132,16 +133,16 @@ export default function AcceleratorDemo({
             <label className="block text-[10px] font-medium text-muted-foreground mb-2">
               {congestionLabel}
             </label>
-            <input
-              type="range"
+            <Slider
               min={20}
               max={100}
-              value={congestion}
-              onChange={(e) => {
-                setCongestion(+e.target.value);
+              step={1}
+              value={[congestion]}
+              onValueChange={(v) => {
+                setCongestion(v[0] ?? 20);
                 if (phase === "done") setPhase("idle");
               }}
-              className="w-full h-1.5 bg-secondary rounded-lg appearance-none cursor-pointer accent-purple-500"
+              className="w-full"
             />
             <div className="flex justify-between text-[9px] text-muted-foreground/60 mt-1">
               <span>Low</span>
@@ -205,7 +206,7 @@ export default function AcceleratorDemo({
           </div>
 
           {/* Accelerate button */}
-          <button
+          <Button type="button"
             onClick={handleAccelerate}
             disabled={phase !== "idle"}
             className={cn(
@@ -219,7 +220,7 @@ export default function AcceleratorDemo({
           >
             <Zap className="h-3.5 w-3.5" />
             {phase === "idle" ? accelerateBtn : phase === "broadcasting" ? broadcasting : accelerated}
-          </button>
+          </Button>
 
           {/* Legend */}
           <div className="space-y-1.5 pt-2">

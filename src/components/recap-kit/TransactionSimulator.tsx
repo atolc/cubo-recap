@@ -1,5 +1,7 @@
 "use client";
 
+import { Button } from "ues-ui";
+
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
@@ -123,7 +125,7 @@ export default function TransactionSimulator({
           </p>
 
           {/* Cash */}
-          <button
+          <Button type="button"
             onClick={() => simulate("cash")}
             disabled={processing}
             className="group relative flex items-center gap-3 rounded-lg border border-border/50 bg-secondary/30 px-4 py-3 text-left transition-colors hover:bg-secondary/50 disabled:opacity-50"
@@ -138,10 +140,10 @@ export default function TransactionSimulator({
             {results.cash && (
               <ShieldCheck className="absolute right-3 h-4 w-4 text-success" />
             )}
-          </button>
+          </Button>
 
           {/* Fiat */}
-          <button
+          <Button type="button"
             onClick={() => simulate("fiat")}
             disabled={processing}
             className="group relative flex items-center gap-3 rounded-lg border border-border/50 bg-secondary/30 px-4 py-3 text-left transition-colors hover:bg-secondary/50 disabled:opacity-50"
@@ -156,10 +158,10 @@ export default function TransactionSimulator({
             {results.fiat === "blocked" && (
               <ShieldX className="absolute right-3 h-4 w-4 text-destructive" />
             )}
-          </button>
+          </Button>
 
           {/* Bitcoin */}
-          <button
+          <Button type="button"
             onClick={() => simulate("bitcoin")}
             disabled={processing}
             className="group relative flex items-center gap-3 rounded-lg border border-border/50 bg-secondary/30 px-4 py-3 text-left transition-colors hover:bg-secondary/50 disabled:opacity-50"
@@ -174,7 +176,7 @@ export default function TransactionSimulator({
             {results.bitcoin === "success" && (
               <ShieldCheck className="absolute right-3 h-4 w-4 text-success" />
             )}
-          </button>
+          </Button>
         </div>
 
         {/* Console */}

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { Tabs, TabsList, TabsTrigger } from "ues-ui";
 import { cn } from "@/lib/utils";
 
 export interface Tab {
@@ -23,39 +23,19 @@ export default function TabNav({
   className,
 }: TabNavProps) {
   return (
-    <div
-      className={cn(
-        "flex gap-1 rounded-xl border border-border/50 bg-secondary/30 p-1",
-        className
-      )}
-    >
-      {tabs.map((tab) => {
-        const isActive = tab.id === activeTab;
-        return (
-          <button
+    <Tabs value={activeTab} onValueChange={onTabChange} className={className}>
+      <TabsList variant="segmented" className="w-full">
+        {tabs.map((tab) => (
+          <TabsTrigger
             key={tab.id}
-            onClick={() => onTabChange(tab.id)}
-            className={cn(
-              "relative flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium transition-colors",
-              isActive
-                ? "text-foreground"
-                : "text-muted-foreground hover:text-foreground/70"
-            )}
+            value={tab.id}
+            className={cn("flex items-center gap-1.5 text-xs")}
           >
-            {isActive && (
-              <motion.div
-                layoutId="tab-indicator"
-                className="absolute inset-0 rounded-lg bg-card border border-border/50"
-                transition={{ type: "spring", bounce: 0.15, duration: 0.5 }}
-              />
-            )}
-            <span className="relative z-10 flex items-center gap-1.5">
-              {tab.icon}
-              {tab.label}
-            </span>
-          </button>
-        );
-      })}
-    </div>
+            {tab.icon}
+            {tab.label}
+          </TabsTrigger>
+        ))}
+      </TabsList>
+    </Tabs>
   );
 }

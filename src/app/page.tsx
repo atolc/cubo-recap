@@ -2,6 +2,7 @@
 
 import Timeline, { type MasterclassEntry } from "@/components/layout/Timeline";
 import HeroSection from "@/components/layout/HeroSection";
+import { SectionHeading } from "ues-ui";
 import { useI18n } from "@/lib/i18n";
 
 export default function HomePage() {
@@ -70,15 +71,12 @@ export default function HomePage() {
     <div className="min-h-screen">
       <HeroSection />
 
-      <section id="timeline" className="scroll-mt-20 px-4 pb-24 sm:px-6">
-        <div className="mx-auto max-w-3xl mb-12 mt-12 text-center">
-          <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-            {t("landing.timeline")}
-          </p>
-          <h2 className="mt-2 text-lg font-semibold tracking-tight">
-            {t("landing.masterclasses")}
-          </h2>
-        </div>
+      <section id="timeline" className="scroll-mt-24 px-4 pb-24 sm:px-6">
+        <SectionHeading
+          className="mx-auto mb-12 mt-12 max-w-3xl text-center"
+          eyebrow={t("landing.timeline")}
+          title={t("landing.masterclasses")}
+        />
 
         <Timeline entries={masterclasses} />
       </section>

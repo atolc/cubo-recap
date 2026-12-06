@@ -3,6 +3,15 @@
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import { Lock, Unlock, ArrowRight } from "lucide-react";
+import {
+  Card,
+  CardContent,
+  Input,
+  Label,
+  Slider,
+  ToggleGroup,
+  ToggleGroupItem,
+} from "ues-ui";
 import { cn } from "@/lib/utils";
 
 interface CipherDemoProps {
@@ -61,116 +70,98 @@ export default function CipherDemo({ labels, className }: CipherDemoProps) {
   }, [input, key, mode]);
 
   return (
-    <div
-      className={cn(
-        "rounded-xl border border-border/50 bg-card/30 p-5 space-y-5",
-        className
-      )}
-    >
-      <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-        {labels.title}
-      </p>
-
-      {/* Mode toggle */}
-      <div className="flex gap-1 rounded-lg border border-border/50 bg-secondary/30 p-1 w-fit">
-        <button
-          onClick={() => setMode("encrypt")}
-          className={cn(
-            "flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors",
-            mode === "encrypt"
-              ? "bg-card text-foreground border border-border/50"
-              : "text-muted-foreground"
-          )}
-        >
-          <Lock className="h-3 w-3" />
-          {labels.encryptBtn}
-        </button>
-        <button
-          onClick={() => setMode("decrypt")}
-          className={cn(
-            "flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors",
-            mode === "decrypt"
-              ? "bg-card text-foreground border border-border/50"
-              : "text-muted-foreground"
-          )}
-        >
-          <Unlock className="h-3 w-3" />
-          {labels.decryptBtn}
-        </button>
-      </div>
-
-      {/* Input + Key */}
-      <div className="grid gap-4 sm:grid-cols-[1fr_auto]">
-        <div>
-          <label className="mb-1.5 block text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-            {labels.inputLabel}
-          </label>
-          <input
-            type="text"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            placeholder={labels.placeholder}
-            className="w-full rounded-lg border border-border/50 bg-secondary/30 px-3 py-2 font-mono text-sm text-foreground placeholder:text-muted-foreground/40 focus:outline-none focus:border-primary/50"
-            maxLength={30}
-          />
-        </div>
-        <div>
-          <label className="mb-1.5 block text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-            {labels.keyLabel} (n = {key})
-          </label>
-          <input
-            type="range"
-            min={1}
-            max={25}
-            value={key}
-            onChange={(e) => setKey(Number(e.target.value))}
-            className="mt-2 w-full accent-primary"
-          />
-        </div>
-      </div>
-
-      {/* Letter mapping visualization */}
-      {letterPairs.length > 0 && (
-        <div className="flex flex-wrap gap-2">
-          {letterPairs.map((pair, i) => (
-            <motion.div
-              key={`${pair.original}-${i}`}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.03 }}
-              className="flex items-center gap-1 rounded-lg border border-border/50 bg-secondary/30 px-2.5 py-1.5"
-            >
-              <span className="font-mono text-sm text-muted-foreground">
-                {pair.original}
-              </span>
-              <ArrowRight className="h-3 w-3 text-primary/60" />
-              <span className="font-mono text-sm font-bold text-primary">
-                {pair.shifted}
-              </span>
-            </motion.div>
-          ))}
-        </div>
-      )}
-
-      {/* Output */}
-      <div>
-        <label className="mb-1.5 block text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-          {labels.outputLabel}
-        </label>
-        <div className="rounded-lg border border-primary/20 bg-primary/5 px-4 py-3 font-mono text-sm font-bold text-primary break-all">
-          {output || "…"}
-        </div>
-      </div>
-
-      {/* Explanation */}
-      <div className="rounded-lg border border-border/50 bg-secondary/30 px-4 py-3 space-y-2">
-        <p className="text-xs leading-relaxed text-muted-foreground">
-          {labels.explanation}
+    <Card className={cn("space-y-5", className)}>
+      <CardContent className="space-y-5 pt-5">
+        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          {labels.title}
         </p>
-        <p className="text-xs leading-relaxed text-destructive/80 italic">
-          {labels.limitation}
-        </p>
-      </div>
-    </div>
+
+        <ToggleGroup
+          type="single"
+          variant="outline"
+          size="sm"
+          value={mode}
+          onValueChange={(v) => {
+            if (v === "encrypt" || v === "decrypt") setMode(v);
+          }}
+        >
+          <ToggleGroupItem value="encrypt" className="gap-1.5 text-xs">
+            <Lock className="h-3 w-3" />
+            {labels.encryptBtn}
+          </ToggleGroupItem>
+          <ToggleGroupItem value="decrypt" className="gap-1.5 text-xs">
+            <Unlock className="h-3 w-3" />
+            {labels.decryptBtn}
+          </ToggleGroupItem>
+        </ToggleGroup>
+
+        <div className="grid gap-4 sm:grid-cols-[1fr_auto]">
+          <div className="space-y-1.5">
+            <Label className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+              {labels.inputLabel}
+            </Label>
+            <Input
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder={labels.placeholder}
+              className="font-mono"
+              maxLength={30}
+            />
+          </div>
+          <div className="min-w-[140px] space-y-2">
+            <Label className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+              {labels.keyLabel} (n = {key})
+            </Label>
+            <Slider
+              min={1}
+              max={25}
+              step={1}
+              value={[key]}
+              onValueChange={(v) => setKey(v[0] ?? 3)}
+            />
+          </div>
+        </div>
+
+        {letterPairs.length > 0 && (
+          <div className="flex flex-wrap gap-2">
+            {letterPairs.map((pair, i) => (
+              <motion.div
+                key={`${pair.original}-${i}`}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.03 }}
+                className="flex items-center gap-1 rounded-lg border border-border bg-secondary px-2.5 py-1.5"
+              >
+                <span className="font-mono text-sm text-muted-foreground">
+                  {pair.original}
+                </span>
+                <ArrowRight className="h-3 w-3 text-primary/60" />
+                <span className="font-mono text-sm font-bold text-primary">
+                  {pair.shifted}
+                </span>
+              </motion.div>
+            ))}
+          </div>
+        )}
+
+        <div className="space-y-1.5">
+          <Label className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+            {labels.outputLabel}
+          </Label>
+          <div className="rounded-lg border border-primary/20 bg-brand-subtle px-4 py-3 font-mono text-sm font-bold text-primary break-all">
+            {output || "…"}
+          </div>
+        </div>
+
+        <div className="space-y-2 rounded-lg border border-border bg-secondary px-4 py-3">
+          <p className="text-xs leading-relaxed text-muted-foreground">
+            {labels.explanation}
+          </p>
+          <p className="text-xs leading-relaxed text-destructive/80 italic">
+            {labels.limitation}
+          </p>
+        </div>
+      </CardContent>
+    </Card>
   );
 }
