@@ -67,9 +67,9 @@ export default function HeroSection() {
             icon={<f.icon className="h-4 w-4 text-primary" />}
             className="text-left"
           >
-            <p className="text-[11px] leading-relaxed text-muted-foreground">
+            <span className="block text-[11px] leading-relaxed text-muted-foreground">
               {f.desc}
-            </p>
+            </span>
           </PrincipleCard>
         ))}
       </Stagger>
