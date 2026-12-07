@@ -2,7 +2,7 @@
 
 import { Gamepad2 } from "lucide-react";
 import { Badge, ProjectCard, StatusBadge } from "ues-ui";
-import { cn } from "@/lib/utils";
+import { cn, withBasePath } from "@/lib/utils";
 
 export type SectionStatus = "completed" | "in_progress" | "not_started";
 
@@ -46,7 +46,7 @@ export default function SectionCard({
 }: SectionCardProps) {
   return (
     <ProjectCard
-      href={href}
+      href={withBasePath(href)}
       num={String(number).padStart(2, "0")}
       title={title}
       description={description}

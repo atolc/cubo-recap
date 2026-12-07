@@ -5,6 +5,7 @@ import { Calendar } from "lucide-react";
 import { ProjectCard, StatusBadge, Stagger } from "ues-ui";
 import { isRecapCompleted, getRecapProgress } from "@/lib/gamification";
 import { useI18n } from "@/lib/i18n";
+import { withBasePath } from "@/lib/utils";
 
 export interface MasterclassEntry {
   slug: string;
@@ -86,7 +87,7 @@ export default function Timeline({ entries }: TimelineProps) {
         return (
           <ProjectCard
             key={entry.slug}
-            href={`/recaps/${entry.slug}`}
+            href={withBasePath(`/recaps/${entry.slug}`)}
             num={num}
             kind={entry.date}
             title={entry.title}

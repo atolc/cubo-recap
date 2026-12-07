@@ -6,6 +6,7 @@ import { Box, Sun, Moon, Languages } from "lucide-react";
 import { Button, NavBar, Reveal } from "ues-ui";
 import { useTheme } from "@/lib/theme";
 import { useI18n } from "@/lib/i18n";
+import { withBasePath } from "@/lib/utils";
 
 export default function MainNav() {
   const pathname = usePathname();
@@ -17,7 +18,7 @@ export default function MainNav() {
   return (
     <Reveal variant="fade" className="fixed top-0 left-0 right-0 z-50">
       <NavBar
-        homeHref="/"
+        homeHref={withBasePath("/")}
         className="border-b border-border/50 bg-background/80 backdrop-blur-xl"
         brand={
           <Link
@@ -32,7 +33,7 @@ export default function MainNav() {
         }
         links={
           isRecap
-            ? [{ label: t("nav.timeline"), href: "/" }]
+            ? [{ label: t("nav.timeline"), href: withBasePath("/") }]
             : undefined
         }
         linksClassName="hidden sm:flex"
