@@ -27,6 +27,8 @@ export default function FlashCard({
       className={cn("cursor-pointer", className)}
       onClick={() => setFlipped(!flipped)}
     >
+      {/* Keeps the definition in the static HTML for crawlers while the card is unflipped */}
+      {!flipped && <p hidden>{back}</p>}
       <AnimatePresence mode="wait" initial={false}>
         {!flipped ? (
           <motion.div
