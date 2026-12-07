@@ -11,7 +11,7 @@ export const commonTranslations = {
     // Hero
     "hero.headline": "Domina lo aprendido.",
     "hero.headline.accent": "No memorices, interactúa.",
-    "hero.subtitle": "Recapitulaciones interactivas de cada masterclass. Quizzes, flashcards y simuladores para consolidar tu conocimiento.",
+    "hero.subtitle": "Recapitulaciones interactivas de las masterclasses de Bitcoin del programa Cubo+. Quizzes, flashcards y simuladores para consolidar tu conocimiento.",
     "hero.cta": "Explorar recaps",
     
     // Landing
@@ -69,7 +69,7 @@ export const commonTranslations = {
     // Hero
     "hero.headline": "Master what you learn.",
     "hero.headline.accent": "Don't memorize, interact.",
-    "hero.subtitle": "Interactive recaps of each masterclass. Quizzes, flashcards and simulators to consolidate your knowledge.",
+    "hero.subtitle": "Interactive recaps of the Bitcoin masterclasses from the Cubo+ program. Quizzes, flashcards and simulators to consolidate your knowledge.",
     "hero.cta": "Explore recaps",
     
     // Landing
