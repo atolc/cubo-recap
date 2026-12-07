@@ -39,6 +39,8 @@ jobs:
       - name: Build
         env:
           NEXT_BASE_PATH: /cubo-recap
+          NEXT_PUBLIC_SITE_URL: https://atolc.github.io/cubo-recap
+          GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
         run: pnpm run build
 
       - name: Upload artifact
