@@ -7,13 +7,26 @@ interface PageSeo {
   description: string;
   path: string;
   image: string;
+  imageAlt: string;
+  imageWidth?: number;
+  imageHeight?: number;
   type: "website" | "article";
   keywords?: string[];
 }
 
-function buildMetadata({ title, description, path, image, type, keywords }: PageSeo): Metadata {
+function buildMetadata({
+  title,
+  description,
+  path,
+  image,
+  imageAlt,
+  imageWidth = 1200,
+  imageHeight = 630,
+  type,
+  keywords,
+}: PageSeo): Metadata {
   const url = absoluteUrl(path);
-  const images = [{ url: absoluteUrl(`/og/${image}.png`), width: 1200, height: 630, alt: title }];
+  const images = [{ url: absoluteUrl(image), width: imageWidth, height: imageHeight, alt: imageAlt }];
   return {
     title: { absolute: title },
     description,
@@ -29,7 +42,10 @@ export function homeMetadata(): Metadata {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     path: "/",
-    image: "home",
+    image: "/images/masterclasses/masterclass-01-por-que-bitcoin.jpg",
+    imageAlt: "Del trueque y las monedas al dinero digital: la evolución que explica por qué Bitcoin.",
+    imageWidth: 1200,
+    imageHeight: 675,
     type: "website",
     keywords: ["Bitcoin", "aprender Bitcoin", "curso de Bitcoin en español", "Cubo+", "Plan B Network", "Lightning Network"],
   });
@@ -41,7 +57,10 @@ export function recapMetadata(slug: RecapSlug): Metadata {
     title: `${recap.title} | ${SITE_NAME}`,
     description: recap.description,
     path: recap.path,
-    image: recap.slug,
+    image: recap.image,
+    imageAlt: recap.imageAlt,
+    imageWidth: 1200,
+    imageHeight: 675,
     type: "article",
     keywords: recap.keywords,
   });
@@ -55,7 +74,10 @@ export function sectionMetadata(slug: RecapSlug, sectionSlug: string): Metadata 
     title: `${section.title} — ${recap.title} | ${SITE_NAME}`,
     description: `${section.description} Parte del recap interactivo «${recap.title}».`,
     path: section.path,
-    image: recap.slug,
+    image: recap.image,
+    imageAlt: recap.imageAlt,
+    imageWidth: 1200,
+    imageHeight: 675,
     type: "article",
     keywords: recap.keywords,
   });
@@ -121,7 +143,7 @@ export function recapJsonLd(slug: RecapSlug) {
         name: recap.title,
         description: recap.description,
         abstract: recap.summary,
-        image: absoluteUrl(`/og/${recap.slug}.png`),
+        image: absoluteUrl(recap.image),
         keywords: recap.keywords.join(", "),
         isPartOf: { "@type": "WebSite", "@id": WEBSITE_ID, name: SITE_NAME, url: absoluteUrl("/") },
         hasPart: recap.sections.map((s) => ({
