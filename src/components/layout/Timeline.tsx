@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { Calendar } from "lucide-react";
 import { ProjectCard, StatusBadge, Stagger } from "ues-ui";
 import { isRecapCompleted, getRecapProgress } from "@/lib/gamification";
@@ -13,6 +14,8 @@ export interface MasterclassEntry {
   date: string;
   tags: string[];
   description: string;
+  image: string;
+  imageAlt: string;
 }
 
 interface TimelineProps {
@@ -89,15 +92,31 @@ export default function Timeline({ entries }: TimelineProps) {
             key={entry.slug}
             href={withBasePath(`/recaps/${entry.slug}`)}
             num={num}
-            kind={entry.date}
             title={entry.title}
             description={entry.description}
             tags={entry.tags}
-            icon={<Calendar className="h-4 w-4" />}
+            visualClassName="h-auto aspect-video"
             visual={
-              <div className="flex h-full items-end justify-end p-3">
-                {statusBadge(status)}
-              </div>
+              <>
+                <Image
+                  src={withBasePath(entry.image)}
+                  alt={entry.imageAlt}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 768px"
+                  className="object-cover transition-transform duration-500 group-hover/project:scale-105"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-slate-950/35"
+                />
+                <div className="absolute inset-0 z-10 flex flex-col justify-between p-3">
+                  <span className="inline-flex items-center gap-2 self-start rounded-md bg-slate-950/65 px-2.5 py-1.5 text-xs text-white backdrop-blur-sm">
+                    <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                    {entry.date}
+                  </span>
+                  <div className="self-end">{statusBadge(status)}</div>
+                </div>
+              </>
             }
             cta="Explorar"
           />
